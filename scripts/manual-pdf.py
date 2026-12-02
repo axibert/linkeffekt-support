@@ -808,7 +808,8 @@ def shot_flow(fig, ctx):
                 t = Table(data, colWidths=[(CW - 1.5 * REM) / 2 + 1.5 * REM, (CW - 1.5 * REM) / 2], hAlign="LEFT",
                           style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, -1), 1.5 * REM),
                                             ("RIGHTPADDING", (1, 0), (1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0),
-                                            ("BOTTOMPADDING", (0, 0), (-1, -1), 0.45 * REM), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+                                            ("BOTTOMPADDING", (0, 0), (-1, -1), 0.45 * REM), ("BOTTOMPADDING", (0, -1), (-1, -1), 0),
+                                            ("VALIGN", (0, 0), (-1, -1), "TOP")]))
                 t.spaceBefore = 1 * REM
                 out.append(t)
             else:
@@ -835,7 +836,8 @@ def shot_flow(fig, ctx):
     t = Table([[cell]], colWidths=[CW], hAlign="LEFT",
               style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                                 ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    t.spaceBefore, t.spaceAfter = 1.75 * REM, 0.9 * REM     # what follows a figure keeps its own distance
+    # below the captions more air than above the picture (Alex 02.12.: „unter der beschriftung bischen mehr luft“)
+    t.spaceBefore, t.spaceAfter = 1.75 * REM, 2.25 * REM
     return [t]
 
 
