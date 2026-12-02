@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /linkeffekt-manual.pdf
 
 Sitemap: https://linkeffekt.com/sitemap.xml

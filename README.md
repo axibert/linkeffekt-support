@@ -37,3 +37,7 @@ All pages share one palette and one switch: they follow the system setting until
 ## Colour fields
 
 Every field with its own background should look balanced in itself and on the page; the usual way is the same visible space above its first and below its last content, at every width, set while designing. Where the layout stacks boxes on a phone, each becomes a band of its own and gets the section gap at both colour edges. `.githooks/pre-commit` runs `farbflaechen.mjs` from the Website-System on every commit that touches HTML or CSS (all pages, 320 to 1440 px) and lists bands that are clearly uneven; it does not block, each one is looked at. Activate once per clone with `git config core.hooksPath .githooks`.
+
+## Manual as PDF
+
+`linkeffekt-manual.pdf` is built from `manual.html` by `scripts/manual-pdf.py` (reportlab, Archivo from `fonts/`, Apple Symbols for the few signs Archivo lacks), never by printing the page. Every chapter starts on a new page, folded parts are open, links inside the manual jump within the PDF and links to other pages go to linkeffekt.com; the quick start is the one black page. The pre-commit hook rebuilds the PDF whenever `manual.html`, a picture in `img/manual`, the font, the logo or the script changes, and adds it to the commit. It needs Python 3 with reportlab, fontTools (with brotli), Pillow and BeautifulSoup. `robots.txt` keeps search engines on `manual.html` instead of the PDF.

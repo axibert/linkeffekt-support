@@ -5,6 +5,15 @@
 # ansehen und beurteilen. Aktiviert per `git config core.hooksPath .githooks`.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+
+# Handbuch als PDF (Alex 02.12.2026): aendert ein Commit manual.html, ein Bild in img/manual, die Schrift, das Logo
+# oder das Skript, baut scripts/manual-pdf.py linkeffekt-manual.pdf neu und nimmt es in den Commit. Scheitert der
+# Bau, bricht der Commit ab, damit nie ein PDF online steht, das nicht zur Seite passt.
+if git diff --cached --name-only | grep -qE '^(manual\.html|img/manual/|fonts/archivo-var\.woff2|logo@3x\.png|scripts/manual-pdf\.py)'; then
+  python3 scripts/manual-pdf.py || { echo "manual-pdf.py ist gescheitert, Commit abgebrochen (PDF waere veraltet)."; exit 1; }
+  git add linkeffekt-manual.pdf
+fi
+
 git diff --cached --name-only | grep -qE '\.(html|css)$' || exit 0
 PRUEFER="$HOME/Coding/Website-System/Website-Claude-Code-System/scripts/farbflaechen.mjs"
 [ -f "$PRUEFER" ] || exit 0

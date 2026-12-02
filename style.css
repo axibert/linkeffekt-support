@@ -85,6 +85,8 @@ html[data-theme="light"] .site-head img.logo { filter: brightness(0); }
   letter-spacing: -.04em; line-height: .96; text-wrap: balance;
 }
 .prose .pagemeta { margin: 1.25rem 0 0; color: var(--dim); font-weight: 500; max-width: 46ch; }
+/* the manual as a file, built from this page by scripts/manual-pdf.py */
+.prose .pdf-link { margin: .75rem 0 0; font-weight: 600; }
 
 .prose h2 {
   margin: var(--gap-chapter) 0 1.4rem;
