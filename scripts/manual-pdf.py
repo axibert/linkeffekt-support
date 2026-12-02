@@ -35,7 +35,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as RLTTFont
-from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether, NextPageTemplate,
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, NextPageTemplate,
                                 PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 from reportlab.platypus.flowables import HRFlowable
 
@@ -46,16 +46,17 @@ FONT_VERSION = b"1"   # raise when the way the static fonts are made changes
 # ---------- page and type ----------
 
 PAGE_W, PAGE_H = A4
-CW = 420.0                                # text column, about 80 characters of body text
+CW = 372.0                                # text column: about 78 characters of body text (measured)
 ML = (PAGE_W - CW) / 2
 MT, MB = 62.0, 74.0
 FRAME_H = PAGE_H - MT - MB
 MQ = 40.0                                 # the quick start page has no footer, its field reaches further
 PX = CW / 736.0                           # one CSS pixel: the site's text column is 46rem
+IMG_PX = 420.0 / 736.0                    # screenshots keep their size, two side by side shrink to the column
 
-SMALL, BODY, H3, H2, H1 = 8.5, 10.0, 14.0, 25.0, 46.0     # five sizes, as on the site
-L_SMALL, L_BODY = 12.4, 15.0
-REM = 9.4                                 # one rem of the site in this document
+SMALL, BODY, H3, H2, H1 = 8.75, 10.5, 14.5, 25.0, 46.0    # five sizes, as on the site
+L_SMALL, L_BODY = 12.5, 15.0              # 1.43 at 78 characters a line
+REM = BODY / 1.0625                       # one rem of the site: its body text is 1.0625rem
 
 WEIGHT_CODE = {450: "R", 500: "M", 600: "S", 700: "B", 800: "X"}
 
@@ -565,10 +566,10 @@ class Shots(Flowable):
 
     def wrap(self, aw, ah):
         gap = 1 * REM
-        ws = [w * PX for _, w, _ in self.images]
+        ws = [w * IMG_PX for _, w, _ in self.images]
         total = sum(ws) + gap * (len(ws) - 1)
         k = min(1.0, aw / total)
-        self.sizes = [(w * PX * k, h * PX * k) for _, w, h in self.images]
+        self.sizes = [(w * IMG_PX * k, h * IMG_PX * k) for _, w, h in self.images]
         self.gap = gap * k
         self.width = aw
         self.height = max(h for _, h in self.sizes)
@@ -818,12 +819,24 @@ def shot_flow(fig, ctx):
                     out.append(it)
         for note in cap.find_all("p", class_="shot-note"):
             out.append(para(inline(note, ctx), pstyle(ctx, SMALL, before=0.8 * REM)))
-    last = out[-1]
-    if isinstance(last, Paragraph):
-        last.style = ParagraphStyle("fa", parent=last.style, spaceAfter=0.9 * REM)
-    else:
-        last.spaceAfter = 0.9 * REM               # what follows a figure keeps its own distance
-    return [KeepTogether(out)]
+    # one table cell keeps picture and markers together and, unlike KeepTogether, can be kept with the
+    # heading above it; the spaces between the parts are set as padding because a cell adds them up
+    cell, prev_after = [], 0.0
+    for i, f in enumerate(out):
+        before = 0 if i == 0 else max(f.getSpaceBefore() - prev_after, 0)
+        prev_after = f.getSpaceAfter()
+        if before:
+            cell.append(Spacer(0, before))
+        if isinstance(f, Paragraph):
+            f.style = ParagraphStyle("fc", parent=f.style, spaceBefore=0, spaceAfter=0)
+        else:
+            f.spaceBefore = f.spaceAfter = 0
+        cell.append(f)
+    t = Table([[cell]], colWidths=[CW], hAlign="LEFT",
+              style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    t.spaceBefore, t.spaceAfter = 1.75 * REM, 0.9 * REM     # what follows a figure keeps its own distance
+    return [t]
 
 
 def route_flow(div, ctx):
@@ -906,7 +919,9 @@ def block(node, ctx, size=BODY, state=None):
         if "wf-lead" in cls:
             nxt = node.find_next_sibling()
             after = 1.5 * REM if nxt is not None and nxt.name == "ol" else 0   # a workflow without a route line
-            return [para(inline(node, ctx, 500), pstyle(ctx, size, weight=500, before=0.6 * REM, after=after))]
+            lead = para(inline(node, ctx, 500), pstyle(ctx, size, weight=500, before=0.6 * REM, after=after))
+            lead.keepWithNext = True                  # heading, lead, route and first step stay together
+            return [lead]
         if "need" in cls:
             return [para(inline(node, ctx, 700), pstyle(ctx, size, weight=700, after=1 * REM))]
         return [para(inline(node, ctx), pstyle(ctx, size, after=0.9 * REM))]
@@ -936,8 +951,8 @@ def block(node, ctx, size=BODY, state=None):
                            before=state.h3_before, after=0.9 * REM))
         return out
     if name == "article":
-        # a workflow starts on a new page when less than a third of the page is left
-        out = [CondPageBreak(FRAME_H / 3), Anchor(node["id"], state, *state.outline_for(node["id"], node.find("h3").get_text(strip=True)))]
+        # a workflow starts on a new page when less than a fifth of the page is left
+        out = [CondPageBreak(FRAME_H / 5), Anchor(node["id"], state, *state.outline_for(node["id"], node.find("h3").get_text(strip=True)))]
         old = state.h3_before
         state.h3_before = 0
         first = True
@@ -1124,6 +1139,7 @@ def build(html_path, out_path, known):
     story.append(Spacer(0, (PAGE_H - h) / 2 - MQ + 1.5))
     story += quick
     story.append(NextPageTemplate("body"))
+    story.append(PageBreak())
 
     # the chapters, each on a new page
     for ch in main.children:
@@ -1133,11 +1149,13 @@ def build(html_path, out_path, known):
         if ch.name in ("header", "nav", "script") or (ch.name == "section" and "quick" in cls):
             continue
         if ch.name == "h2":
-            story.append(PageBreak())
+            # chapters run on; one starts a new page when less than 30 percent of the page is left
+            story.append(CondPageBreak(FRAME_H * 0.3))
             key = ch.get("id")
             title, level, chap = state.outline_for(key, ch.get_text(strip=True))
             story.append(Anchor(key, state, title, 0, chap or title))
-            story.append(Heading(ch.get_text(strip=True), H2, 800, -0.035, H2 * 1.02, LIGHT.ink, after=1.4 * REM))
+            story.append(Heading(ch.get_text(strip=True), H2, 800, -0.035, H2 * 1.02, LIGHT.ink,
+                                 before=5.5 * REM, after=1.4 * REM))
             continue
         if ch.name == "footer":
             spans = ch.find_all("span", recursive=False)
