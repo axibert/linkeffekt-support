@@ -10,6 +10,11 @@ cd "$(git rev-parse --show-toplevel)"
 # oder das Skript, baut scripts/manual-pdf.py linkeffekt-manual.pdf neu und nimmt es in den Commit. Scheitert der
 # Bau, bricht der Commit ab, damit nie ein PDF online steht, das nicht zur Seite passt.
 if git diff --cached --name-only | grep -qE '^(manual\.html|img/manual/|fonts/archivo-var\.woff2|logo@3x\.png|scripts/manual-pdf\.py)'; then
+  # Das Skript baut aus dem Arbeitsordner. Liegen dort Aenderungen an seinen Quellen, die nicht vorgemerkt sind,
+  # passten PDF und Seite im Commit nicht zusammen (Fable-Pruefung 07.12.2026): erst vormerken oder wegnehmen.
+  if ! git diff --quiet -- manual.html img/manual fonts/archivo-var.woff2 'logo@3x.png' scripts/manual-pdf.py; then
+    echo "Nicht vorgemerkte Aenderungen an den Quellen des Handbuch-PDF, Commit abgebrochen (git add oder git stash)."; exit 1
+  fi
   python3 scripts/manual-pdf.py || { echo "manual-pdf.py ist gescheitert, Commit abgebrochen (PDF waere veraltet)."; exit 1; }
   git add linkeffekt-manual.pdf
 fi
