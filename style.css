@@ -435,6 +435,16 @@ footer {
 }
 .contact-form button:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .contact-form button:hover { color: var(--ink); background: var(--ground); } }
+/* download on the Mac page: the same button as the contact form */
+.prose a.download {
+  display: inline-block; font-weight: 800; text-decoration: none;
+  color: var(--ground); background: var(--ink); border: 2px solid var(--ink);
+  padding: .8rem 1.4rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s var(--out);
+}
+.prose a.download:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .prose a.download:hover { color: var(--ink); background: var(--ground); } }
 .form-note { margin: 2rem 0 0; padding: 1rem 1.2rem; border: 2px solid var(--ink); font-weight: 600; max-width: 34rem; }
 .form-note[hidden] { display: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }

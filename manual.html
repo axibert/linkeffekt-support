@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=416f4fe0">
+<link rel="stylesheet" href="style.css?v=1f2e49b3">
 <link rel="stylesheet" href="head.css?v=7f80bca2">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('le-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -79,10 +79,16 @@
       <a href="#send">LinkEffekt Send</a>
       <a href="#receive">LinkEffekt Receive</a>
       <a href="#online">Online mode</a>
+      <a href="#mac">Mac plugins (AU, VST3)</a>
+      <div class="sub" data-for="mac">
+        <a href="#mac-install">Install</a>
+        <a href="#mac-unlimited">Free and with the purchase</a>
+        <a href="#mac-update">Updates and removing</a>
+      </div>
       <a href="#midi">MIDI controllers</a>
       <div class="sub" data-for="midi">
         <a href="#midi-setup">Set up in your host</a>
-        <a href="#midi-mac">On the Mac</a>
+        <a href="#midi-mac">MIDI on the Mac</a>
         <a href="#midi-timing">Timing</a>
         <a href="#midi-clock">Link to MIDI clock</a>
         <a href="#midi-free">Free and with the purchase</a>
@@ -109,7 +115,7 @@
 
   <header class="page-head">
     <h1>LinkEffekt Manual</h1>
-    <p class="pagemeta">For version 2.1 and later: Send, Receive, Receive Instrument and MIDI on iOS 15 or later, and the Mac for MIDI controllers.</p>
+    <p class="pagemeta">For version 2.1 and later: Send, Receive, Receive Instrument and MIDI on iOS 15 or later, Send and Receive as Audio Unit and VST3 on the Mac, and the Mac app for MIDI controllers.</p>
     <p class="pdf-link"><a href="linkeffekt-manual.pdf" download="LinkEffekt Manual.pdf">Download as PDF</a></p>
   </header>
 
@@ -187,7 +193,7 @@
     </table>
   </div>
 
-  <p><strong>What can you do with it?</strong> Jam across devices, route audio between apps, record iOS audio in Ableton Live, play Live’s tracks on your iPad, record Ableton Move and Note, bring a live act into your DJ set, jam online, play a controller on every device. <a href="#workflows">Workflows</a> shows each one step by step. On the Mac, LinkEffekt shares MIDI controllers from the menu bar (<a href="#midi-mac">On the Mac</a>).</p>
+  <p><strong>What can you do with it?</strong> Jam across devices, route audio between apps, record iOS audio in Ableton Live, play Live’s tracks on your iPad, record Ableton Move and Note, bring a live act into your DJ set, jam online, play a controller on every device. <a href="#workflows">Workflows</a> shows each one step by step. On the Mac, Send and Receive run in your DAW as Audio Unit and VST3 (<a href="#mac">LinkEffekt on the Mac</a>), and the LinkEffekt app shares MIDI controllers from the menu bar (<a href="#midi-mac">MIDI on the Mac</a>).</p>
   <p><strong>Free and paid:</strong> one Send and one Receive are free, in full quality, on your network and on one device, each device sends Link to MIDI clock to one piece of gear, and on the Mac one controller gets its own port. The one-time in-app purchase <strong>LinkEffekt Unlimited</strong> adds unlimited instances, several channels per Receive, <strong>Online</strong> mode, MIDI between your devices, Link to MIDI clock for all your gear and unlimited virtual MIDI ports on the Mac. Buy or restore it in the app or in any plugin; it unlocks every plugin on the device.</p>
 
   <h2 id="setup">Set up once</h2>
@@ -195,7 +201,7 @@
   <div class="table-scroll">
     <table class="host-table">
       <tr><th>What</th><th>Where</th><th>Applies to</th></tr>
-      <tr><td><strong>Local Network access</strong></td><td data-label="Where">Open the LinkEffekt app and allow it.</td><td data-label="Applies to">This device. Without it, the plugins can’t find each other.</td></tr>
+      <tr><td><strong>Local Network access</strong></td><td data-label="Where">Open the LinkEffekt app and allow it. On the Mac, allow it for your DAW when macOS asks.</td><td data-label="Applies to">This device. Without it, the plugins can’t find each other.</td></tr>
       <tr><td><strong>Ableton Link</strong></td><td data-label="Where">In the host app’s own settings (AUM, Logic Pro, Cubasis…), not only in the plugin.</td><td data-label="Applies to">That app: it shares tempo and beat so streams can arrive in sync.</td></tr>
       <tr><td><strong>Ableton Link and Share Audio</strong></td><td data-label="Where">The gear in any LinkEffekt plugin.</td><td data-label="Applies to">Every LinkEffekt plugin on this device, in every app.</td></tr>
       <tr><td><strong>Ableton Live 12.4+</strong></td><td data-label="Where">Settings &gt; Link: Link and its Audio switch.</td><td data-label="Applies to">Live. Sync to Incoming Audio depends on the direction (<a href="#host-live">Hosts: Ableton Live</a>).</td></tr>
@@ -726,6 +732,27 @@
   </ul>
   </details>
 
+<h2 id="mac">LinkEffekt on the Mac: Audio Unit and VST3</h2>
+  <p>On the Mac, LinkEffekt Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST3 plugins (macOS 14 or later). They work like on the iPad. A Send streams its track to LinkEffekt on your network, on your iPad and iPhone or on the same Mac, and to Ableton Live 12.4 or later, and a Receive plays what they send. The installer is on the page <a href="mac.html">LinkEffekt for the Mac</a>.</p>
+
+  <h3 id="mac-install">Install</h3>
+  <ol>
+    <li>Open the installer. It puts <em>LinkEffekt.component</em> (Audio Unit) into /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> into /Library/Audio/Plug-Ins/VST3. Under <strong>Customize</strong> you can leave one of the two out.</li>
+    <li>Open your DAW or rescan its plugins. The Audio Units are listed under <em>Alexander Joannou</em>, the VST3 under <em>LinkEffekt</em>.</li>
+    <li>Click the gear in a plugin and turn on <strong>Ableton Link</strong> and <strong>Share Audio</strong>. They apply to every LinkEffekt plugin on the Mac, in every DAW. If macOS asks whether your DAW may find devices on your local network, allow it.</li>
+  </ol>
+  <ul>
+    <li>A Send is named like on the iPad, with <em>Mac</em> at the end, for example <em>Channel 1 · Mac</em>. That is the name a Receive lists.</li>
+    <li>LinkEffekt joins the Link session while one of its plugins is loaded and leaves it three seconds after you remove the last one.</li>
+  </ul>
+
+  <h3 id="mac-unlimited">Free and with the purchase</h3>
+  <p>One Send and one Receive are free, as on the iPad. For more, you need <strong>LinkEffekt Unlimited</strong>, the same purchase as on iPad and iPhone. On the Mac it belongs to the LinkEffekt app from the Mac App Store, which hands it to the plugins. Click <strong>Unlock Unlimited</strong> in a plugin: it opens the app, or its page in the Mac App Store, and the plugins unlock as soon as you have bought it. Bought it on your iPad or iPhone? Open the LinkEffekt app on the Mac once, then click <strong>Restore Purchases</strong> in a plugin. The plugins keep the purchase, the app doesn’t need to run afterwards.</p>
+
+  <h3 id="mac-update">Updates and removing</h3>
+  <p>When a new version is out, a line at the top of the plugin says so, and <strong>Download</strong> opens the download page. The installer replaces the old version, and your DAW loads the new one the next time it starts. To find out, the plugins ask linkeffekt.com at most once a day, when you open a plugin window (<a href="privacy.html">Privacy Policy</a>).</p>
+  <p>To remove LinkEffekt, delete <em>LinkEffekt.component</em> from /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> from /Library/Audio/Plug-Ins/VST3.</p>
+
 <h2 id="midi">MIDI controllers</h2>
   <p>Connect your MIDI controllers to any iOS device or Mac and they work anywhere. On iPad and iPhone, <strong>LinkEffekt MIDI</strong> brings the controllers of all your devices into your host, each on its own output. On the Mac, the LinkEffekt app does it from the menu bar, for every app on the Mac (<a href="#midi-mac">On the Mac</a>). The devices find each other on the same Wi-Fi or over a USB cable between iPad and Mac.</p>
 
@@ -756,8 +783,8 @@
   </ul>
   </details>
 
-  <h3 id="midi-mac">On the Mac</h3>
-  <p>On the Mac, LinkEffekt is a menu bar app for MIDI controllers (Apple Silicon, macOS 14 or later); the audio plugins run on iPad and iPhone. It is the same app as on iPad and iPhone, from the Mac App Store. Open it once and allow Local Network access.</p>
+  <h3 id="midi-mac">MIDI on the Mac</h3>
+  <p>On the Mac, the LinkEffekt app shares MIDI controllers from the menu bar (Apple Silicon, macOS 14 or later); Send and Receive for your DAW come with their own installer (<a href="#mac">LinkEffekt on the Mac</a>). It is the same app as on iPad and iPhone, from the Mac App Store. Open it once and allow Local Network access.</p>
   <figure class="shot">
     <div class="shot-imgs">
       <img src="img/manual/midi-mac.png" width="520" height="428" loading="lazy" alt="The LinkEffekt window on the Mac: controllers from the iPad Pro and the iPhone, each with its LinkEffekt port, and This Mac with Share controllers on">
@@ -1041,7 +1068,7 @@
   </details>
   <details class="ts faq">
     <summary>Does LinkEffekt run as a plugin on the Mac?</summary>
-    <div class="ts-body"><p>On the Mac, LinkEffekt shares MIDI controllers from the menu bar; the audio plugins run on iPad and iPhone. Ableton Live 12.4 and later on the Mac sends and receives Link Audio by itself.</p></div>
+    <div class="ts-body"><p>Yes. Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST3 plugins, on macOS 14 or later (<a href="#mac">LinkEffekt on the Mac</a>). The LinkEffekt app shares MIDI controllers from the menu bar, and Ableton Live 12.4 and later sends and receives Link Audio by itself.</p></div>
   </details>
   <details class="ts faq">
     <summary>Which sample rates are supported?</summary>
