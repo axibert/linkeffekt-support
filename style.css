@@ -125,6 +125,9 @@ html[data-theme="light"] .site-head img.logo { filter: brightness(0); }
 .prose table.status-table td:first-child { width: 44%; }
 .status-table .st { font-weight: 700; }
 .prose table.host-table td:first-child { white-space: nowrap; }
+/* short second column on one line: „Audio effect“, „Needs Bar Sync“ */
+.prose table.plugin-table td:nth-child(2) { white-space: nowrap; }
+.prose table.host-table td:nth-child(2) { min-width: 8rem; }
 
 /* status lines quoted from the plugin */
 .diag { font-size: var(--t-small); padding: .75rem 0; border-bottom: 1px solid var(--rule); }

@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=1f2e49b3">
+<link rel="stylesheet" href="style.css?v=0c4f40b1">
 <link rel="stylesheet" href="head.css?v=7f80bca2">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('le-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -82,6 +82,7 @@
       <a href="#mac">Mac plugins (AU, VST3)</a>
       <div class="sub" data-for="mac">
         <a href="#mac-install">Install</a>
+        <a href="#mac-effect">External Effect</a>
         <a href="#mac-unlimited">Free and with the purchase</a>
         <a href="#mac-update">Updates and removing</a>
       </div>
@@ -184,7 +185,7 @@
   <p>LinkEffekt streams audio between music apps: on one iPhone or iPad, between devices on your network (Ableton Link Audio) or over the internet (Online mode). It comes as four AUv3 plugins for any host (AUM, Logic Pro, Cubasis, Drambo, Loopy Pro, Koala, djay, GarageBand and others; what differs between them: <a href="#hosts">Hosts</a>):</p>
 
   <div class="table-scroll">
-    <table>
+    <table class="plugin-table">
       <tr><th>Plugin</th><th>Type</th><th>Use it to</th></tr>
       <tr><td><strong>LinkEffekt Send</strong></td><td>Audio effect</td><td>Streams a track. Insert it on the track you want to share.</td></tr>
       <tr><td><strong>LinkEffekt Receive</strong></td><td>Audio effect</td><td>Plays channels. The standard receiver, for every host.</td></tr>
@@ -194,7 +195,7 @@
   </div>
 
   <p><strong>What can you do with it?</strong> Jam across devices, route audio between apps, record iOS audio in Ableton Live, play Live’s tracks on your iPad, record Ableton Move and Note, bring a live act into your DJ set, jam online, play a controller on every device. <a href="#workflows">Workflows</a> shows each one step by step. On the Mac, Send and Receive run in your DAW as Audio Unit and VST3 (<a href="#mac">LinkEffekt on the Mac</a>), and the LinkEffekt app shares MIDI controllers from the menu bar (<a href="#midi-mac">MIDI on the Mac</a>).</p>
-  <p><strong>Free and paid:</strong> one Send and one Receive are free, in full quality, on your network and on one device, each device sends Link to MIDI clock to one piece of gear, and on the Mac one controller gets its own port. The one-time in-app purchase <strong>LinkEffekt Unlimited</strong> adds unlimited instances, several channels per Receive, <strong>Online</strong> mode, MIDI between your devices, Link to MIDI clock for all your gear and unlimited virtual MIDI ports on the Mac. Buy or restore it in the app or in any plugin; it unlocks every plugin on the device.</p>
+  <p><strong>Free and paid:</strong> one Send and one Receive are free, in full quality, on your network and on one device, each device sends Link to MIDI clock to one piece of gear, and on the Mac one controller gets its own port. The one-time in-app purchase <strong>LinkEffekt Unlimited</strong> adds unlimited instances, several channels per Receive, creating <strong>Online</strong> rooms (joining is free), MIDI between your devices, Link to MIDI clock for all your gear and unlimited virtual MIDI ports on the Mac. Buy or restore it in the app or in any plugin; it unlocks every plugin on the device.</p>
 
   <h2 id="setup">Set up once</h2>
   <p>A few switches, each set once. They stay set, so every plugin you add later works right away. Between devices you need all of them. On one device, app to app or track to track, LinkEffekt takes a direct path, and only Ableton Link in the host apps matters: it keeps them in sync (<a href="#same-device">Same device or same host</a>).</p>
@@ -212,7 +213,7 @@
   <h3 id="shared">Shared between plugins</h3>
   <p>Most controls belong to one plugin and are saved with your project: its name, Gain, Pan, mutes, Live Mode, Buffer, Bar Sync and channel. These reach further:</p>
   <ul>
-    <li><strong>LinkEffekt Unlimited</strong> (in-app purchase): every plugin on this device. On your other devices with the same Apple ID, restore it.</li>
+    <li><strong>LinkEffekt Unlimited</strong> (in-app purchase): every plugin on this device. On your other devices with the same Apple Account, restore it.</li>
     <li><strong>Bypass all LinkEffekt Sends</strong>: every Send on this device, in every app.</li>
     <li><strong>Link Offset</strong> with <em>Apply to all channels</em>: every Send in this app.</li>
     <li><strong>Nudge</strong> with <em>Apply to all channels in this host</em>: every Receive in this app.</li>
@@ -292,7 +293,7 @@
     </div>
     <ol>
       <li>In AUM, insert <strong>LinkEffekt Send</strong> on the channel you want.</li>
-      <li>In Cubasis, load <strong>LinkEffekt Receive</strong> on an audio track (or <strong>Receive Instrument</strong> on an instrument track) and pick the channel tagged <strong>This device</strong>.</li>
+      <li>In Cubasis, load <strong>LinkEffekt Receive</strong> on an audio track (or <strong>Receive Instrument</strong> on an instrument track) and pick the channel under <strong>This device</strong>.</li>
       <li>Arm the track and record.</li>
     </ol>
     <figure class="shot">
@@ -342,7 +343,7 @@
       <ul>
         <li>Listen through Live: the Send mutes the iPad, so you hear each track once, on Live’s beat. Live delays its own playback on purpose (Sync to Incoming Audio), so Live and the iPad won’t line up by ear.</li>
         <li>Works from any iOS app with Ableton Link, not only AUM: Live waits for the incoming audio and puts it on its beat.</li>
-        <li>The sending app itself sounds a few ms after the beat (Drambo on its own: about 6&nbsp;ms in our tests)? Set <strong>Link Offset</strong> in its Send to minus that (gear), best before you start: Live follows a change only slowly, over a few minutes.</li>
+        <li>Some apps sound a few ms after the beat (Drambo on its own: about 6&nbsp;ms in our tests). The Send measures that and takes it out by itself; <strong>Link Offset</strong> in its gear then shows the value with <em>(auto)</em>. Still off in Live? Set Link Offset by ear, best before you start: Live follows a change only slowly, over a few minutes.</li>
         <li>Leave AUM’s Link latency compensation at 0: LinkEffekt already places the audio on the Link beat.</li>
         <li>Hardware on the iPad goes the same way: a drum machine with Link to MIDI clock from LinkEffekt MIDI, its audio into AUM and through a Send, lands on Live’s beat once its offset is set in Live (see <a href="#midi-clock">Link to MIDI clock</a>).</li>
         <li>Mac sounds late against your iOS devices? System-wide audio tools such as SoundSource can delay every Mac app; exclude Live there (see <a href="#ts-mac-late">My Mac sounds late</a>).</li>
@@ -455,10 +456,10 @@
       <span class="route-wire both"></span>
       <span class="route-node">Your friend</span>
     </div>
-    <p class="need">Both of you need LinkEffekt Unlimited.</p>
+    <p class="need">You need LinkEffekt Unlimited to create the room. Your friend joins for free.</p>
     <ol>
-      <li>You: in <strong>LinkEffekt Send</strong>, switch to <strong>Online</strong>, tap <strong>Create Room</strong> and send your friend the code (copy button next to it).</li>
-      <li>Your friend: in <strong>LinkEffekt Receive</strong>, switch to <strong>Online</strong>, enter the code, tap <strong>Join</strong> and pick your channel.</li>
+      <li>You: in <strong>LinkEffekt Send</strong>, switch to <strong>Online</strong>, tap <strong>Create Room</strong> and send your friend the invite link (copy button next to the room code).</li>
+      <li>Your friend: open the link on the iPad or iPhone. It opens LinkEffekt, or the App Store if it isn’t installed yet. Then load <strong>LinkEffekt Receive</strong>, tap <strong>Join</strong> and pick your channel. On a Mac, paste the link into the field <em>Code</em>.</li>
       <li>Both of you set the same tempo and press play in the host. In an app without a transport, turn on Ableton Link there and in the plugin instead.</li>
       <li>For the way back, your friend loads a Send and you a Receive; they join the same room by themselves (one room per host app).</li>
     </ol>
@@ -471,7 +472,7 @@
         <ul class="callouts">
           <li><span class="cn">1</span>Online.</li>
           <li><span class="cn">2</span>The room code with its copy button; the green dot means your friend is connected.</li>
-          <li><span class="cn">3</span>The ONLINE badge shows the room in every instance.</li>
+          <li><span class="cn">3</span>The green dot and <em>Online</em> at the top show the connection in every instance.</li>
           <li><span class="cn">4</span>Locked to the bar, over the internet.</li>
         </ul>
       </figcaption>
@@ -499,8 +500,8 @@
       <tr><td><strong>AUM</strong></td><td data-label="As the sender">In sync</td><td data-label="What to set">Link latency compensation (AUM’s Link settings) at 0. Loops in AUM’s File Player: <strong>Sync</strong> on, so they start on the beat. To only receive, load <strong>Receive Instrument</strong> as the channel’s source. Send and Receive in the same AUM session: put the Receive on a channel to the right of the Send (0.9&nbsp;ms instead of 6.2&nbsp;ms at 256 frames in our tests).</td></tr>
       <tr><td><strong>Logic Pro for iPad</strong></td><td data-label="As the sender">In sync from the first Play</td><td data-label="What to set">Nothing. After switching Live Mode, stop and play again (<a href="#host-logic">see below</a>).</td></tr>
       <tr><td><strong>Cubasis</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Multi-core Processing off (<a href="#host-cubasis">see below</a>).</td></tr>
-      <tr><td><strong>Drambo</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Nothing else. On its own it sounded about 6&nbsp;ms after the beat in our tests; Bar Sync takes that out too.</td></tr>
-      <tr><td><strong>Loopy Pro</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Receive FX plays only on a track where something runs; otherwise use <strong>Receive Instrument</strong>. The plugin window opens small: drag it larger. Send and Receive in the same Loopy project: the Receive got the audio one audio buffer later in every arrangement we tried (3.6&nbsp;ms at 128 frames).</td></tr>
+      <tr><td><strong>Drambo</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Nothing else. On its own it sounded about 6&nbsp;ms after the beat in our tests; Bar Sync takes that out, and for Live the Send does (<a href="#send">Link Offset</a>).</td></tr>
+      <tr><td><strong>Loopy Pro</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">LinkEffekt Receive plays only on a track where something runs; otherwise use <strong>Receive Instrument</strong>. The plugin window opens small: drag it larger. Send and Receive in the same Loopy project: the Receive got the audio one audio buffer later in every arrangement we tried (3.6&nbsp;ms at 128 frames).</td></tr>
       <tr><td><strong>Koala</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Effects need Koala’s mixer (<a href="#host-koala">see below</a>).</td></tr>
       <tr><td><strong>djay</strong></td><td data-label="As the sender">Needs Bar Sync</td><td data-label="What to set">Ableton Link on in djay’s settings, so djay and the stream share one beat. The master effect takes one plugin. A Receive there: unmute <strong>Host track</strong>, it is djay’s own output (<a href="#wf-djay">Add a live act to your DJ set</a>).</td></tr>
       <tr><td><strong>GarageBand</strong></td><td data-label="As the sender">No shared beat (no Ableton Link)</td><td data-label="What to set">Nothing. Streams and receives fine, without a shared beat: for recording and monitoring.</td></tr>
@@ -576,8 +577,8 @@
   <h3 id="same-device">Same device or same host: app-to-app routing</h3>
   <p>Everything on one iPhone or iPad? LinkEffekt takes a direct path: <strong>no Wi-Fi, no network permission, nothing in the gear</strong>, and LinkEffekt’s lowest latency. For the beat, keep Ableton Link on in the host apps.</p>
   <ul>
-    <li>A sender in <em>another app on the same device</em> appears as a channel tagged <strong>This device</strong>.</li>
-    <li>A sender <em>inside the same host app</em> (e.g. AUM track 1 to track 2) appears as <strong>This host</strong>.</li>
+    <li>A sender in <em>another app on the same device</em> appears under <strong>This device</strong> in the channel menu.</li>
+    <li>A sender <em>inside the same host app</em> (e.g. AUM track 1 to track 2) appears under <strong>This host</strong>.</li>
   </ul>
   <p><strong>Example:</strong> AUM into Cubasis, see <a href="#wf-apps">Route audio between apps on one device</a>. The same works for a synth app through another host’s effects, or a DJ app into a recorder: wherever iOS has no direct path between apps.</p>
   <p><strong>Latency on one device:</strong> LinkEffekt adds under 1&nbsp;ms. If the receiving app reads before the sending app has written, the audio arrives one audio buffer later (2.7&nbsp;ms at 128 frames, 5.3&nbsp;ms at 256). Which of the two gets there first is often a matter of less than a millisecond, so it can come out differently from one session to the next. LinkEffekt can’t choose it; the status line shows what you get.</p>
@@ -596,7 +597,7 @@
     <figcaption>
       <ul class="callouts compact">
         <li><span class="cn">1</span>Status line</li>
-        <li><span class="cn">2</span>Destination</li>
+        <li><span class="cn">2</span>LAN &amp; Local / Online</li>
         <li><span class="cn">3</span>Name</li>
         <li><span class="cn">4</span>Send Audio</li>
         <li><span class="cn">5</span>Mute Local Output</li>
@@ -612,8 +613,8 @@
   <summary>All Send controls in detail</summary>
 
   <ul>
-    <li><strong>Status line</strong>: <em>“Streaming to a listener”</em> or <em>“Waiting for a receiver”</em>; listeners on this device count too. Online, the ONLINE badge shows the room instead. With <strong>Bypass all LinkEffekt Sends</strong> on, it stays empty and the orange note says it.</li>
-    <li><strong>Destination: LAN &amp; Local / Online</strong>: where this track streams (LAN &amp; Local includes listeners on this device). Back to LAN &amp; Local takes only this track out of the room; the room stays open until you tap <strong>Leave</strong> (shown in the LAN &amp; Local tab).</li>
+    <li><strong>Status line</strong>: <em>“Streaming to a listener”</em> or <em>“Waiting for a receiver”</em>; listeners on this device count too. Online, the room and its state show below. With <strong>Bypass all LinkEffekt Sends</strong> on, it stays empty and the orange note says it.</li>
+    <li><strong>LAN &amp; Local / Online</strong>: where this track streams (LAN &amp; Local includes listeners on this device). Back to LAN &amp; Local takes only this track out of the room; the room stays open until you tap <strong>Leave</strong> (shown in the LAN &amp; Local tab).</li>
     <li><strong>Name</strong>: what receivers see. Renames reach them live, also Online, and they stay subscribed. If another channel in your network has the same name, the status line offers <strong>Rename</strong> (adds the device or the next free number); LinkEffekt never renames on its own.</li>
     <li><strong>Send Audio</strong>: streaming on or off; off passes the track through locally only.</li>
     <li><strong>Mute Local Output</strong> (on by default): mutes the track here <em>after</em> streaming, so you don’t hear it twice. It only acts while the track streams (not with Send Audio off, the plugin bypassed or Bypass all on). Turn it off to hear yourself when you can’t hear the receiver: Online, headphones on the receiver, another room. In AUM and Logic Pro the track then plays as late as everything else in the app, so it stays in time (see Live Mode). In a host with a Mix control on the effect slot, set it to 100&nbsp;% for the Send; below that, the track plays quieter here.</li>
@@ -631,7 +632,7 @@
     </li>
     <li><strong>Gear</strong>: Ableton Link and <strong>Share Audio</strong>, one setting for every LinkEffekt plugin on this device (<a href="#setup">Set up once</a>). Only other devices need them; Online and this device work without. Below:
       <ul>
-        <li><strong>Link Offset</strong> (±100&nbsp;ms): shifts this channel for receivers that place it by its time stamps, above all Ableton Live with Sync to Incoming Audio: if the sending app itself sounds 6&nbsp;ms after the beat, −6&nbsp;ms puts it on Live’s beat. Set it before you start, Live follows a change only slowly; if Live then stutters, raise its Link Audio latency. LinkEffekt Receive needs no offset: Bar Sync puts the audio on your metronome. <strong>Apply to all channels</strong> sets it for every Send in this host.</li>
+        <li><strong>Link Offset</strong> (±100&nbsp;ms): shifts this channel for receivers that place it by its time stamps, above all Ableton Live with Sync to Incoming Audio. In an app that sounds a few ms after the beat, such as Drambo, the Send sets it by itself a few seconds after you press play and marks it <em>(auto)</em>. Move the slider or type a number and your value applies instead; the arrow brings the automatic one back. Live follows a change only slowly; if it then stutters, raise its Link Audio latency. LinkEffekt Receive needs no offset: Bar Sync puts the audio on your metronome. <strong>Apply to all channels</strong> sets it for every Send in this host.</li>
         <li><strong>Send at 48 kHz</strong>: for receivers that need 48&nbsp;kHz, e.g. Ableton Live's Link input.</li>
         <li>The plugin version (support asks for it).</li>
       </ul>
@@ -706,21 +707,22 @@
         <li><strong>After loading a project</strong>, the Receive picks its saved channel again, by sender, else by name, but only if exactly one channel has that name. Otherwise it waits and says <em>“2× Channel 1: pick the right one.”</em></li>
     <li><strong>When the sending app restarts</strong>, its channel returns under the same name, and the Receive finds it again within seconds (same rule: only if the name is unique).</li>
     <li><strong>Gear, then Settings</strong>: the same Ableton Link settings as in the Send (one setting for every LinkEffekt plugin on this device), and the plugin version.</li>
-    <li><strong>Diagnostics for support</strong>: each instance logs its timing on this device; nothing leaves it on its own. If something sounds wrong, keep playing a minute, then tap <strong>Share diagnostics</strong> in the LinkEffekt app. From 2.0.4 the file is encrypted for support and keeps the last seven days. Share after playing: the share sheet can unsettle the Wi-Fi (see <a href="#ts-airdrop">Dropouts after AirDrop</a>).</li>
+    <li><strong>Diagnostics for support</strong>: each instance logs its timing on this device; nothing leaves it on its own. If something sounds wrong, keep playing a minute, then tap <strong>Share diagnostics</strong> in the LinkEffekt app. The file is encrypted, only support can read it, and it covers the last seven days. Share after playing: the share sheet can unsettle the Wi-Fi (see <a href="#ts-airdrop">Dropouts after AirDrop</a>).</li>
   </ul>
   <p><strong>Receive or Receive Instrument?</strong> Same engine. Use the <strong>effect</strong> wherever you can insert it, the <strong>Instrument</strong> where the channel needs a source (AUM source slot, instrument track). Both have one stereo output.</p>
   </details>
 
 <h2 id="online">Online mode</h2>
-  <p>Online mode streams over the internet, peer-to-peer and encrypted (DTLS). Both sides need LinkEffekt Unlimited. Walk-through: <a href="#wf-online">Jam online with a friend</a>.</p>
+  <p>Online mode streams over the internet, peer-to-peer and encrypted (DTLS). Whoever creates the room needs LinkEffekt Unlimited, joining is free. Walk-through: <a href="#wf-online">Jam online with a friend</a>.</p>
   <ol>
-    <li><strong>A:</strong> in <strong>LinkEffekt Send</strong>, set <strong>Destination</strong> to <strong>Online</strong>, tap <strong>Create Room</strong> and share the code (copy button next to it).</li>
-    <li><strong>B:</strong> in <strong>LinkEffekt Receive</strong>, switch to <strong>Online</strong>, enter the code, tap <strong>Join</strong> and pick A’s channel.</li>
+    <li><strong>A:</strong> in <strong>LinkEffekt Send</strong>, switch to <strong>Online</strong>, tap <strong>Create Room</strong> and send the invite link (copy button next to the room code).</li>
+    <li><strong>B:</strong> in <strong>LinkEffekt Receive</strong>, tap <strong>Join</strong> next to the invitation, or switch to <strong>Online</strong> and enter the code or the link, and pick A’s channel.</li>
     <li>For two-way audio, B also loads a Send (or uses <strong>Send my track</strong>, see below).</li>
     <li>Both press <strong>play</strong> in the host, at the <strong>same tempo</strong>. The audio locks to your bar, whole bars late (see <a href="#beatsync">Beat Sync</a>). An app without a transport, such as a DJ app, locks through Ableton Link instead: turn it on in the app and in the plugin.</li>
     <li>To hear your own track, turn off <strong>Mute Local Output</strong> in the Send (on by default, so nobody in one room hears a track twice).</li>
   </ol>
-  <p>The <strong>ONLINE</strong> badge in the header shows the room code: green = connected, orange = waiting for the peer or reconnecting, gray = room closed.</p>
+  <p>The dot next to <strong>Online</strong> at the top: green = connected, orange = waiting for your partner or reconnecting, gray = room closed. The room code stands below it, next to the button that copies the invite link.</p>
+  <p><strong>What a guest gets for free:</strong> one Send and one Receive, online too, so you hear each other both ways. Several channels in one Receive need LinkEffekt Unlimited.</p>
   <details class="gtk" id="online-more">
   <summary class="gtk-title">Good to know</summary>
   <ul>
@@ -733,17 +735,33 @@
   </details>
 
 <h2 id="mac">LinkEffekt on the Mac: Audio Unit and VST3</h2>
-  <p>On the Mac, LinkEffekt Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST3 plugins (macOS 14 or later). They work like on the iPad. A Send streams its track to LinkEffekt on your network, on your iPad and iPhone or on the same Mac, and to Ableton Live 12.4 or later, and a Receive plays what they send. The installer is on the page <a href="mac.html">LinkEffekt for the Mac</a>.</p>
+  <p>On the Mac, LinkEffekt Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST3 plugins (macOS 14 or later). They work like on the iPad. A fourth plugin, <a href="#mac-effect">LinkEffekt External Effect</a>, puts your iPad into a track as an effect. A Send streams its track to LinkEffekt on your network, on your iPad and iPhone or on the same Mac, and to Ableton Live 12.4 or later, and a Receive plays what they send. The installer is on the page <a href="mac.html">LinkEffekt for the Mac</a>.</p>
 
   <h3 id="mac-install">Install</h3>
   <ol>
     <li>Open the installer. It puts <em>LinkEffekt.component</em> (Audio Unit) into /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> into /Library/Audio/Plug-Ins/VST3. Under <strong>Customize</strong> you can leave one of the two out.</li>
-    <li>Open your DAW or rescan its plugins. The Audio Units are listed under <em>Alexander Joannou</em>, the VST3 under <em>LinkEffekt</em>.</li>
+    <li>Open your DAW or rescan its plugins. They are listed under <em>Alexander Joannou</em>.</li>
     <li>Click the gear in a plugin and turn on <strong>Ableton Link</strong> and <strong>Share Audio</strong>. They apply to every LinkEffekt plugin on the Mac, in every DAW. If macOS asks whether your DAW may find devices on your local network, allow it.</li>
   </ol>
   <ul>
     <li>A Send is named like on the iPad, with <em>Mac</em> at the end, for example <em>Channel 1 · Mac</em>. That is the name a Receive lists.</li>
     <li>LinkEffekt joins the Link session while one of its plugins is loaded and leaves it three seconds after you remove the last one.</li>
+    <li>In Ableton Live, turn on Link in Live too (Settings &gt; Link). If it is off, the plugin says <em>Turn on Ableton Link in Live to play in sync.</em></li>
+    <li id="mac-export"><strong>Export in real time,</strong> or record the received tracks first. A faster export can’t wait for another device: a Receive is silent in it, and the track of a Send is in it like any other.</li>
+  </ul>
+
+  <h3 id="mac-effect">Your iPad as an effect: LinkEffekt External Effect</h3>
+  <p>LinkEffekt External Effect sends a track of your DAW to the iPad, takes the processed audio back and reports the time of the round trip to the DAW as latency. The DAW then lines the return up with your other tracks. It needs LinkEffekt Unlimited.</p>
+  <ol>
+    <li>In your DAW, load <strong>LinkEffekt External Effect</strong> on a track or on a return track.</li>
+    <li>On the iPad, load <strong>LinkEffekt Receive</strong> and pick <em>Effect · Mac</em>, put your effects behind it and <strong>LinkEffekt Send</strong> last.</li>
+    <li>Back in the plugin, choose that Send as the return. After a moment it reads <em>In sync</em> and shows the loop latency.</li>
+  </ol>
+  <ul>
+    <li><strong>How long the loop is:</strong> the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. With both at the default of 100&nbsp;ms it was about 230&nbsp;ms in our tests. Lower both for a shorter loop, best over a cable, and raise them if audio drops out.</li>
+    <li><strong>Without a return</strong> the track plays dry at the same place, so nothing jumps when the return comes back. The line at the top says why, for example <em>No device receives this channel</em>.</li>
+    <li><strong>An effect with its own latency</strong> on the iPad stays late by that much, unless the host there compensates it.</li>
+    <li><strong>Exporting:</strong> in real time only, a faster export contains the dry track.</li>
   </ul>
 
   <h3 id="mac-unlimited">Free and with the purchase</h3>
@@ -772,7 +790,7 @@
   <details class="gtk" id="midi-more">
   <summary class="gtk-title">Good to know</summary>
   <ul>
-    <li><strong>Outputs:</strong> each controller keeps its own output, numbered 1 to 8, with the device it is plugged into after its name. The way to each device and the delay show at the top of the plugin (see <a href="#midi-timing">Timing</a>). A green dot shows activity. A controller without a serial number counts as a new one on another device, so it gets another output there. A controller that is gone shows <em>offline</em>; <strong>Forget</strong> frees its output.</li>
+    <li><strong>Outputs:</strong> each controller keeps its own output, numbered 1 to 8, with the device it is plugged into after its name. The way to each device and the delay show at the top of the plugin (see <a href="#midi-timing">Timing</a>). A green dot shows activity. A controller without a serial number counts as a new one on another device, so it gets another output there. A controller you unplug keeps its output and leaves the list; <strong>Show disconnected</strong> lists it again as <em>disconnected</em>, and <strong>Forget</strong> frees its output.</li>
     <li><strong>In your host:</strong> the outputs carry the controller and their number, for example <em>OP-Z · LinkEffekt 1</em>; a free one is <em>LinkEffekt 3</em>. AUM reads these names when it loads the plugin. When an output gets another controller, the plugin shows <em>Host still shows … Reload the plugin to update.</em> under it until you do; the number stays the same.</li>
     <li><strong>All eight outputs taken:</strong> a controller you plug in takes the output of one that is gone, first one that never played. A controller that is plugged in keeps its output.</li>
     <li><strong>Held notes:</strong> if your host pauses LinkEffekt MIDI or an output gets another controller, the notes it started end, so nothing keeps hanging. The same goes for host MIDI when you pick another target.</li>
@@ -952,14 +970,14 @@
   <details class="ts">
     <summary>Online: stuck on “waiting for peer”</summary>
     <div class="ts-body">
-  <p>The other side hasn’t joined, or used a wrong code. Share it again; both sides need LinkEffekt Unlimited.</p>
+  <p>The other side hasn’t joined, or used a wrong code. Send the invite link again.</p>
     </div>
   </details>
 
   <details class="ts">
     <summary>Online: “reconnecting…”</summary>
     <div class="ts-body">
-  <p>The connection dropped and LinkEffekt is rebuilding it, usually within seconds. If it stays, check that both devices are online; the other side needs LinkEffekt 2.0.2 or later to rebuild from its end too.</p>
+  <p>The connection dropped and LinkEffekt is rebuilding it, usually within seconds. If it stays, check that both devices are online and that both run the current LinkEffekt.</p>
     </div>
   </details>
 
