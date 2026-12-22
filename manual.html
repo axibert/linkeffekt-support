@@ -758,7 +758,8 @@
     <li>Back in the plugin, choose that Send as the return. After a moment it reads <em>In sync</em> and shows the loop latency.</li>
   </ol>
   <ul>
-    <li><strong>How long the loop is:</strong> the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. With both at the default of 100&nbsp;ms it was about 230&nbsp;ms in our tests. Lower both for a shorter loop, best over a cable, and raise them if audio drops out.</li>
+    <li><strong>How long the loop is:</strong> the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. With both at the default of 100&nbsp;ms it was about 230&nbsp;ms in our tests. Lower both for a shorter loop, best over a cable: with 24&nbsp;ms on the iPad and 10&nbsp;ms in the plugin it was 69&nbsp;ms. Raise them if audio drops out.</li>
+    <li><strong>Dry/Wet</strong> blends the return with the dry track, for example for a reverb or a delay on the iPad. At 100&nbsp;% you hear only the return, which is also right on a return track. The return can move by a few tenths of a millisecond against the dry track, so with a compressor or a distortion a blend can sound a little thinner in the highs; use 100&nbsp;% there.</li>
     <li><strong>Without a return</strong> the track plays dry at the same place, so nothing jumps when the return comes back. The line at the top says why, for example <em>No device receives this channel</em>.</li>
     <li><strong>An effect with its own latency</strong> on the iPad stays late by that much, unless the host there compensates it.</li>
     <li><strong>Exporting:</strong> in real time only, a faster export contains the dry track.</li>
