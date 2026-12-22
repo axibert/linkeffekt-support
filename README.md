@@ -1,6 +1,6 @@
 # LinkEffekt Support
 
-LinkEffekt streams audio between iOS/Mac music apps: over the local network via Ableton Link Audio, or over the internet (Online mode), locked to the beat. Three AUv3 plugins: **Send**, **Receive**, **Receive Instrument**.
+LinkEffekt streams audio and MIDI between music apps and devices: on one iPhone or iPad, over the local network via Ableton Link Audio, or over the internet (Online mode). Four AUv3 plugins for iPhone and iPad (**Send**, **Receive**, **Receive Instrument**, **MIDI**) and a menu bar app for MIDI controllers on the Mac.
 
 **Website & Manual:** https://linkeffekt.com/
 
@@ -8,14 +8,14 @@ LinkEffekt streams audio between iOS/Mac music apps: over the local network via 
 
 ## Contact
 
-For support, feedback, or bug reports: **alexander.joannou@gmail.com**
+For support, feedback, or bug reports: **hello@linkeffekt.com**
 
-Please include your host app, your device, and what the diagnostics line in the plugin says; that message usually pinpoints the problem.
+Please include your host app and your device, and attach the diagnostics (LinkEffekt app, Share diagnostics).
 
 ## Requirements
 
-- iOS 15+ / macOS 14+ (Apple Silicon)
-- Any AUv3-compatible host app (AUM, Logic Pro, Cubasis, GarageBand, Drambo, Loopy Pro, …)
+- iOS 15 or later on iPhone and iPad; MIDI on the Mac needs Apple Silicon and macOS 14 or later
+- Any AUv3 host app (AUM, Logic Pro, Cubasis, GarageBand, Drambo, Loopy Pro, …)
 - Receiving in Ableton Live: Live 12.4 or later on the same local network
 
 ## Privacy
