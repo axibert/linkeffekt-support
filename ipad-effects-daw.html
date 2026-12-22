@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use your iPad as an effect in your DAW | LinkEffekt</title>
+<meta name="description" content="Send a track from Ableton Live, Logic or another DAW on the Mac through your iPad effects and back, lined up with your other tracks.">
+<link rel="canonical" href="https://linkeffekt.com/ipad-effects-daw.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LinkEffekt">
+<meta property="og:title" content="Use your iPad as an effect in your DAW">
+<meta property="og:description" content="Send a track from Ableton Live, Logic or another DAW on the Mac through your iPad effects and back, lined up with your other tracks.">
+<meta property="og:url" content="https://linkeffekt.com/ipad-effects-daw.html">
+<meta property="og:image" content="https://linkeffekt.com/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0c4f40b1">
+<link rel="stylesheet" href="head.css?v=7f80bca2">
+<link rel="stylesheet" href="guide.css?v=cc62a242">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('le-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://linkeffekt.com/ipad-effects-daw.html#article",
+      "headline": "Use your iPad as an effect in your DAW",
+      "description": "Send a track from Ableton Live, Logic or another DAW on the Mac through your iPad effects and back, lined up with your other tracks.",
+      "image": "https://linkeffekt.com/og-home.png",
+      "datePublished": "RELEASE-DATUM",
+      "dateModified": "RELEASE-DATUM",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://linkeffekt.com/ipad-effects-daw.html",
+      "author": {
+        "@type": "Person",
+        "name": "Alexander Joannou",
+        "url": "https://linkeffekt.com/imprint.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LinkEffekt",
+        "url": "https://linkeffekt.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://linkeffekt.com/icon-180.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LinkEffekt",
+          "item": "https://linkeffekt.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "iPad as an effect",
+          "item": "https://linkeffekt.com/ipad-effects-daw.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use iPad effects in Ableton Live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LinkEffekt External Effect is a plugin for Live on the Mac. It sends the track to your iPad and takes the processed audio back. Live gets the time of the round trip as latency and lines the track up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much latency does the iPad add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In my tests the round trip took 69 ms over a USB cable with short buffers, and about 230 ms with the default buffers. The DAW compensates it for playback. For playing live through the effect you hear the whole round trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an audio interface?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The audio travels over your network or over the USB cable between iPad and Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with Logic Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The plugin comes as Audio Unit and VST3 and loads in every DAW on the Mac that supports one of them. Logic calls plugins only while something plays on the track, so start playback to see the loop connect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The plugins are for the Mac with macOS 14 or later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bounce or export a track with it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Export in real time. A faster export can’t wait for the iPad and contains the dry track."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LinkEffekt Send and Receive are free with one of each. The External Effect needs LinkEffekt Unlimited, a one-time purchase that covers iPad, iPhone and Mac."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="guide">
+
+<header class="site-head">
+  <a class="logo-link" href="./" aria-label="LinkEffekt home"><img class="logo" src="logo@3x.png" width="679" height="120" alt="LinkEffekt"></a>
+  <nav class="site-nav" aria-label="Main">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">
+      <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+    <a href="tutorials.html" aria-current="true">Tutorials</a>
+    <a href="manual.html">Manual</a>
+    <a class="nav-wide" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="wrap wide manual-layout">
+
+  <aside class="side-toc" aria-label="On this page">
+    <nav id="side-nav">
+      <a href="#what">What it does</a>
+      <a href="#mac">On the Mac</a>
+      <a href="#ipad">On the iPad</a>
+      <a href="#loop">Close the loop</a>
+      <a href="#time">Shorten the loop</a>
+      <a href="#drywet">Dry/Wet</a>
+      <a href="#good">Good to know</a>
+      <a href="#need">What you need</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </aside>
+
+  <main class="prose">
+
+  <header class="page-head">
+    <h1>Use your iPad as an effect in your DAW</h1>
+    <p class="answer">A track in your DAW on the Mac goes to the iPad, through the effects you have there and back into the same track. The DAW lines it up with your other tracks. You need no audio interface, only the LinkEffekt plugins and a cable or your network.</p>
+    <p class="byline">By Alexander Joannou, developer of LinkEffekt.</p>
+  </header>
+
+  <nav class="guide-toc" aria-label="On this page">
+    <a href="#what">What it does</a>
+    <a href="#mac">On the Mac</a>
+    <a href="#ipad">On the iPad</a>
+    <a href="#loop">Close the loop</a>
+    <a href="#time">Shorten the loop</a>
+    <a href="#drywet">Dry/Wet</a>
+    <a href="#good">Good to know</a>
+    <a href="#need">What you need</a>
+    <a href="#faq">Questions</a>
+  </nav>
+
+  <h2 id="what">What it does</h2>
+  <div class="route" role="img" aria-label="Route: a track in the DAW on the Mac to an effect in AUM on the iPad and back, over USB or Wi-Fi">
+    <span class="route-label">USB cable or Wi-Fi, there and back</span>
+    <span class="route-node">Mac · your DAW</span>
+    <span class="route-wire both"></span>
+    <span class="route-node">iPad · AUM</span>
+  </div>
+  <p>Live has a device called External Audio Effect that sends a track out of an audio interface and takes it back in. LinkEffekt External Effect does the same with an iPad and without the interface. It measures how long the round trip takes and reports that time to the DAW as latency, the way any other plugin does. The DAW then plays the other tracks later by that amount.</p>
+
+  <h2 id="mac">On the Mac: load the External Effect</h2>
+  <ol>
+    <li>Install the <a href="mac.html">LinkEffekt plugins for the Mac</a> and open your DAW.</li>
+    <li>Put <strong>LinkEffekt External Effect</strong> on the track you want to process. A return track works too.</li>
+    <li>Click the gear in the plugin and turn on <strong>Ableton Link</strong> and <strong>Share Audio</strong>. You do this once.</li>
+    <li>In Ableton Live also turn on Link in <strong>Settings &gt; Link</strong>.</li>
+  </ol>
+
+  <h2 id="ipad">On the iPad: receive, process, send</h2>
+  <p>This is AUM. Any host works that puts three plugins in a row on one track.</p>
+  <ol>
+    <li>Load <strong>LinkEffekt Receive Instrument</strong> as the source of a channel and pick <em>Effect&nbsp;·&nbsp;Mac</em>.</li>
+    <li>Put your effects behind it.</li>
+    <li>Put <strong>LinkEffekt Send</strong> last. It sends the result back and mutes the channel on the iPad, so you don’t hear it twice.</li>
+  </ol>
+
+  <h2 id="loop">Close the loop</h2>
+  <ol>
+    <li>Back in the DAW, open the External Effect and choose the Send from the iPad as the return, for example <em>Channel 1 · iPad</em>.</li>
+    <li>Start playback. The line at the top reads <em>In sync</em> and shows the loop latency.</li>
+  </ol>
+  <p>Until the return is there the track plays dry, at the same place it will have later. Nothing jumps when the iPad connects or drops out.</p>
+
+  <h2 id="time">Shorten the loop</h2>
+  <p>The loop is as long as the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. Both buffers start at 100&nbsp;ms, which is on the safe side.</p>
+  <div class="table-scroll">
+    <table class="host-table">
+      <tr><th>Buffer on the iPad</th><th>Buffer in the plugin</th><th>Round trip in my tests, USB cable</th></tr>
+      <tr><td data-label="Buffer on the iPad">100&nbsp;ms</td><td data-label="Buffer in the plugin">100&nbsp;ms</td><td data-label="Round trip">228&nbsp;ms</td></tr>
+      <tr><td data-label="Buffer on the iPad">100&nbsp;ms</td><td data-label="Buffer in the plugin">20&nbsp;ms</td><td data-label="Round trip">149&nbsp;ms</td></tr>
+      <tr><td data-label="Buffer on the iPad">24&nbsp;ms</td><td data-label="Buffer in the plugin">10&nbsp;ms</td><td data-label="Round trip">69&nbsp;ms</td></tr>
+    </table>
+  </div>
+  <p class="src">Measured with an iPad Air 4 and a MacBook Air M5 at 48&nbsp;kHz and 256 frames. Lower both buffers step by step and go back up when the audio drops out.</p>
+  <p>For mixing the length hardly matters, because the DAW compensates it. When you play an instrument through the effect you hear the whole round trip, so keep it short or monitor the dry sound.</p>
+
+  <h2 id="drywet">Dry/Wet</h2>
+  <p>Dry/Wet blends the return with the dry track. On a reverb or a delay you can set the effect on the iPad to fully wet and do the blend in the DAW, where you can automate it. On a return track leave it at 100&nbsp;%.</p>
+  <p>With a compressor or a distortion use 100&nbsp;% as well. The return can move by a few tenths of a millisecond against the dry track, and a blend can then sound a little thinner in the highs.</p>
+
+  <h2 id="good">Good to know</h2>
+  <ul>
+    <li><strong>An effect with its own latency</strong> on the iPad comes back late by that much, unless the host on the iPad compensates it.</li>
+    <li><strong>Export in real time</strong> or record the effect to a track first. A faster export can’t wait for the iPad and contains the dry track.</li>
+    <li><strong>More than one effect:</strong> load the plugin on another track. It shows up on the iPad as <em>Effect&nbsp;2&nbsp;·&nbsp;Mac</em> and gets its own channel there.</li>
+    <li><strong>The project remembers it.</strong> Name, return, levels, Dry/Wet and buffer come back when you open it again. Load your AUM session and everything connects by itself.</li>
+  </ul>
+  <p>All settings are in the manual under <a href="manual.html#mac-effect">LinkEffekt External Effect</a>.</p>
+
+  <h2 id="need">What you need</h2>
+  <ul>
+    <li>A Mac with macOS 14 or later and a DAW that loads Audio Units or VST3.</li>
+    <li>An iPad or iPhone with iOS 15 or later and an AUv3 host like AUM.</li>
+    <li>A USB cable between the two, or both on the same network.</li>
+    <li>LinkEffekt Unlimited for the External Effect. It is one purchase for iPad, iPhone and Mac.</li>
+  </ul>
+
+  <section class="quick cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Get the plugins for your Mac.</h2>
+    <p>The Mac plugins are a <a href="mac.html">free download</a>. On the iPad you need LinkEffekt from the App Store.</p>
+    <div class="cta-action">
+      <img class="app-icon" src="icon-180.png" width="180" height="180" alt="">
+      <a class="badge" href="https://apps.apple.com/app/linkeffekt/id6759493415">
+        <img class="badge-black" src="img/home/app-store-badge-black.svg" width="150" height="50" alt="Download on the App Store">
+        <img class="badge-white" src="img/home/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store">
+      </a>
+    </div>
+  </section>
+
+  <h2 id="faq">Questions about the iPad as an effect</h2>
+  <details class="ts">
+    <summary>Can I use iPad effects in Ableton Live?</summary>
+    <div class="ts-body"><p>Yes. LinkEffekt External Effect is a plugin for Live on the Mac. It sends the track to your iPad and takes the processed audio back. Live gets the time of the round trip as latency and lines the track up.</p></div>
+  </details>
+  <details class="ts">
+    <summary>How much latency does the iPad add?</summary>
+    <div class="ts-body"><p>In my tests the round trip took 69 ms over a USB cable with short buffers, and about 230 ms with the default buffers. The DAW compensates it for playback. For playing live through the effect you hear the whole round trip.</p></div>
+  </details>
+  <details class="ts">
+    <summary>Do I need an audio interface?</summary>
+    <div class="ts-body"><p>No. The audio travels over your network or over the USB cable between iPad and Mac.</p></div>
+  </details>
+  <details class="ts">
+    <summary>Does it work with Logic Pro?</summary>
+    <div class="ts-body"><p>The plugin comes as Audio Unit and VST3 and loads in every DAW on the Mac that supports one of them. Logic calls plugins only while something plays on the track, so start playback to see the loop connect.</p></div>
+  </details>
+  <details class="ts">
+    <summary>Does it work on Windows?</summary>
+    <div class="ts-body"><p>No. The plugins are for the Mac with macOS 14 or later.</p></div>
+  </details>
+  <details class="ts">
+    <summary>Can I bounce or export a track with it?</summary>
+    <div class="ts-body"><p>Export in real time. A faster export can’t wait for the iPad and contains the dry track.</p></div>
+  </details>
+  <details class="ts">
+    <summary>Is it free?</summary>
+    <div class="ts-body"><p>LinkEffekt Send and Receive are free with one of each. The External Effect needs LinkEffekt Unlimited, a one-time purchase that covers iPad, iPhone and Mac.</p></div>
+  </details>
+
+  <footer>
+    <span><a class="backlink" href="./">← LinkEffekt</a></span>
+    <span class="foot-links"><a href="ableton-ipad.html">iPad with Ableton Live</a><a href="manual.html">Manual</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="imprint.html">Imprint</a></span>
+  </footer>
+
+  </main>
+</div>
+
+<script>
+/* The list on the side marks the chapter you are reading. */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#side-nav a'));
+  if (!links.length) return;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var line = window.innerHeight * 0.3, cur = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+})();
+</script>
+<script src="theme.js?v=ac57b541"></script>
+</body>
+</html>
