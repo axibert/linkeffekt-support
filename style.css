@@ -339,7 +339,9 @@ footer {
 .shot figcaption { margin-top: 1rem; }
 .callouts { list-style: none; display: grid; gap: .45rem; }
 .prose ul.callouts { margin: 0; }
-.prose .callouts li { margin: 0; display: flex; gap: .65rem; align-items: baseline; font-size: var(--t-small); }
+/* not flex: an <em> in the text would become a column of its own */
+.prose .callouts li { margin: 0; position: relative; padding-left: 2rem; font-size: var(--t-small); }
+.callouts .cn { position: absolute; left: 0; top: 0; transform: none; }
 .callouts.compact { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
 /* the markers look like the ones in the pictures: white, black figure, black ring */
 .cn {
