@@ -139,6 +139,19 @@ html[data-theme="light"] .site-head img.logo { filter: brightness(0); }
 /* labelled sub-points inside a reference entry */
 .prose .lbl { font-weight: 700; }
 
+/* Steinberg asks for its logo on every page that names VST: black on the light
+   ground, white on the dark one, never smaller than 15 mm. */
+.vst { display: flex; align-items: center; gap: 1.25rem; margin: 1.75rem 0; }
+.vst img { flex: none; display: block; width: 96px; height: auto; }
+.prose .vst p { margin: 0; font-size: var(--t-small); max-width: 30em; }
+.vst .on-light { display: none; }
+html[data-theme="light"] .vst .on-light { display: block; }
+html[data-theme="light"] .vst .on-dark { display: none; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .vst .on-light { display: block; }
+  html:not([data-theme="dark"]) .vst .on-dark { display: none; }
+}
+
 footer {
   margin-top: var(--gap-chapter);
   border-top: 2px solid var(--ink);

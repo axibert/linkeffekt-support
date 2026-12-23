@@ -35,7 +35,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as RLTTFont
-from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, NextPageTemplate,
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, Image, NextPageTemplate,
                                 PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 from reportlab.platypus.flowables import HRFlowable
 
@@ -787,6 +787,20 @@ def diag_flow(div, ctx, size=BODY):
     return out
 
 
+def vst_flow(div, ctx):
+    """Steinberg's logo with the trademark line, black on white like the page (at least 15 mm wide)."""
+    img = div.select_one("img.on-light")
+    w = 0.75 * float(img["width"])
+    h = w * float(img["height"]) / float(img["width"])
+    t = Table([[Image(str(ROOT / img["src"]), w, h), para(inline(div.find("p"), ctx), pstyle(ctx, SMALL))]],
+              colWidths=[w + 1.25 * REM, CW - w - 1.25 * REM], hAlign="LEFT",
+              style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                                ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+    t.spaceBefore, t.spaceAfter = 1.25 * REM, 1.25 * REM
+    return [t]
+
+
 def shot_flow(fig, ctx):
     imgs = []
     for img in fig.select(".shot-imgs img"):
@@ -935,6 +949,8 @@ def block(node, ctx, size=BODY, state=None):
         return table_flow(node.find("table"), ctx)
     if name == "div" and "diag" in cls:
         return diag_flow(node, ctx, size)
+    if name == "div" and "vst" in cls:
+        return vst_flow(node, ctx)
     if name == "div" and "route" in cls:
         return route_flow(node, ctx)
     if name == "div" and "wf-index" in cls:
