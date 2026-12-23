@@ -277,7 +277,7 @@
         <li>Everything in the sending app sounds a bit later (typically 50 to 150&nbsp;ms): AUM plays ahead so the other side gets it in sync. Playing a live instrument there? See <strong>Live Mode</strong> in <a href="#send">LinkEffekt Send</a>.</li>
         <li>Logic Pro plays ahead too. Sending from any other app (Cubasis, Drambo, Loopy Pro, Koala)? The other side plays behind the beat: turn on <strong>Bar Sync</strong> there (one bar late). See <a href="#hosts">Hosts</a>.</li>
         <li>A cable instead of Wi-Fi: no AirDrop dropouts and a much smaller buffer (<a href="#cable">Plug in a cable</a>).</li>
-        <li><strong>Tip: two audio interfaces in one session.</strong> An iPad or iPhone uses one USB audio interface at a time, but each device can have its own. Plug the second interface into the iPhone, insert <strong>LinkEffekt Send</strong> on its inputs in AUM and pick them in a <strong>LinkEffekt Receive</strong> on the iPad. Both interfaces now play in one session, locked to Ableton Link. The iPhone’s inputs arrive later than the iPad’s own (the status says how far), so this isn’t for hearing yourself while you play.</li>
+        <li><strong>Tip: two audio interfaces in one session.</strong> An iPad or iPhone uses one USB audio interface at a time, but each device can have its own. Plug the second interface into the iPhone, insert <strong>LinkEffekt Send</strong> on its inputs in AUM and pick them in a <strong>LinkEffekt Receive</strong> on the iPad. Both interfaces now play in one session, in sync over Ableton Link. The iPhone’s inputs arrive later than the iPad’s own (the status says how far), so this isn’t for hearing yourself while you play.</li>
       </ul>
     </details>
   </article>
@@ -433,7 +433,7 @@
       <li>Turn on <strong>Ableton Link</strong> in djay’s settings and on the other side (Move, AUM, Live): both then share tempo and beat.</li>
       <li>On the other side, stream what you play: in AUM a <strong>LinkEffekt Send</strong> on each track; Move, Note and Live send by themselves with Link Audio on (<a href="#faq-move">Move and Note</a>, <a href="#wf-live-tracks">Live</a>).</li>
       <li>In djay, load <strong>LinkEffekt Receive</strong> as the master effect, pick the channel in <strong>Now Receiving</strong> and unmute <strong>Host track</strong>: that is djay’s own output.</li>
-      <li>From Move, Note or Live, turn on <strong>Bar Sync</strong>: locked to djay’s bars, one bar late. From AUM the stream arrives in sync as it is.</li>
+      <li>From Move, Note or Live, turn on <strong>Bar Sync</strong>: it plays in sync with djay’s bars, one bar later. From AUM the stream arrives in sync as it is.</li>
     </ol>
     <details class="gtk">
       <summary class="gtk-title">Good to know</summary>
@@ -449,7 +449,7 @@
 
   <article class="wf" id="wf-online">
     <h3>Jam online with a friend</h3>
-    <p class="wf-lead">Your friend is elsewhere. You both play, and each hears the other locked to their own bars.</p>
+    <p class="wf-lead">Your friend is elsewhere. You both play, and each hears the other in sync with their own bars.</p>
     <div class="route" role="img" aria-label="Route: your Send to your friend’s Receive and back, over the internet, peer-to-peer">
       <span class="route-label">internet, peer-to-peer</span>
       <span class="route-node">You</span>
@@ -558,7 +558,7 @@
     <li>Within about a second you hear audio and the meter moves. The dot by the channel turns green, the sender shows <em>“Streaming to a listener”</em>, and the receiver’s status reads:</li>
   </ol>
   <div class="diag single"><em>In sync · 0.9 ms after your metronome</em></div>
-  <p>If the sending app doesn’t play ahead it reads <em>“… ms after your metronome”</em> (see <a href="#hosts">Hosts</a>); without a shared beat, <em>“Free-run, not locked to the beat”</em>.</p>
+  <p>If the sending app doesn’t play ahead it reads <em>“… ms after your metronome”</em> (see <a href="#hosts">Hosts</a>); without a shared beat, <em>“Not in sync with the beat”</em>.</p>
   <p><strong>Channel names:</strong> a new Send takes its host track’s name, or <em>“Channel 1”</em>, <em>“Channel 2”</em>…, plus the device: <em>“Bass · iPad”</em>, <em>“Channel 1 · iPhone”</em>. Numbers count across all apps on a device, so no two channels share a name. A name you type, or one loaded with a project, stays as it is.</p>
 
   <h3 id="cable">Tip: plug in a cable</h3>
@@ -677,17 +677,17 @@
       <tr><td><span class="st">… ms after your metronome · … ms of it from the sending app</span></td><td>How far you hear the audio after your metronome, and how much of that the sending app adds itself. The sending app doesn’t play ahead (any app but AUM and Logic Pro, or Live Mode on; see <a href="#hosts">Hosts</a>). From 1&nbsp;ms on, the Receive offers Bar Sync.</td></tr>
       <tr><td><span class="st">… ms after your metronome · the sending app can’t send further ahead</span></td><td>The sending app already plays ahead as far as it can (200&nbsp;ms); the rest stays after your metronome, for example with Bluetooth headphones on this device. Bar Sync puts it on your metronome, one bar late.</td></tr>
       <tr><td><span class="st">On your metronome · one bar later</span></td><td>Bar Sync on, whole bars (see <a href="#beatsync">Beat Sync</a>).</td></tr>
-      <tr><td><span class="st">In sync · locked to the bar · internet</span></td><td>Online, whole bars.</td></tr>
+      <tr><td><span class="st">In sync with your bars · internet</span></td><td>Online, whole bars.</td></tr>
       <tr><td><span class="st">Buffering…</span></td><td>Normal for a moment after picking a channel.</td></tr>
-      <tr><td><span class="st">Free-run, not locked to the beat</span></td><td>No shared beat. Audio flows, just not in sync.</td></tr>
-      <tr><td><span class="st">Free-run. Enable Ableton Link (gear)…</span></td><td>Says how to lock to the beat on LAN.</td></tr>
-      <tr><td><span class="st">Press play in your host to lock to the beat</span></td><td>Online: the beat lock waits for your host’s transport.</td></tr>
-      <tr><td><span class="st">No beat from your host. Turn on Ableton Link to lock to the bar.</span></td><td>Online, in an app without a transport, such as a DJ app’s master effect: turn on Ableton Link in that app and in the plugin (gear). The stream then locks to the Link bars.</td></tr>
+      <tr><td><span class="st">Not in sync with the beat</span></td><td>No shared beat. Audio flows, just not in sync.</td></tr>
+      <tr><td><span class="st">Turn on Ableton Link (gear) to play in sync</span></td><td>Link is off in the plugin. The gear opens its settings.</td></tr>
+      <tr><td><span class="st">Press play in your host to play in sync</span></td><td>Online: sync starts with your host’s transport.</td></tr>
+      <tr><td><span class="st">No beat from your host. Turn on Ableton Link to play in sync.</span></td><td>Online, in an app without a transport, such as a DJ app’s master effect: turn on Ableton Link in that app and in the plugin (gear). The stream then follows the Link bars.</td></tr>
       <tr><td><span class="st">Tempo mismatch</span></td><td>Online: the line names both tempos.</td></tr>
     </table>
   </div>
   <ul>
-    <li><strong>Bar Sync</strong> (next to the status; Online is always on the bar): locks the incoming downbeat to your bar, one bar late, which leaves plenty of reserve against a shaky connection. Offered where it helps: when audio plays behind the beat or dropouts keep coming, and on This device whenever the audio sits 1&nbsp;ms or more from your metronome, for example when the sending app itself sounds a few ms after the beat. It stays off until you switch it on. Needs Ableton Link on in the host apps (see <a href="#setup">Set up once</a>).</li>
+    <li><strong>Bar Sync</strong> (next to the status; Online is always on the bar): plays the incoming audio exactly one bar later, which leaves plenty of reserve against a shaky connection. Offered where it helps: when audio plays behind the beat or dropouts keep coming, and on This device whenever the audio sits 1&nbsp;ms or more from your metronome, for example when the sending app itself sounds a few ms after the beat. It stays off until you switch it on. Needs Ableton Link on in the host apps (see <a href="#setup">Set up once</a>).</li>
     <li><strong>Buffer</strong> (3 to 200&nbsp;ms): audio held in reserve against gaps, like Live’s Link Audio latency.
       <ul>
         <li><span class="lbl">Default:</span> 100&nbsp;ms over a network, none on the same device (LinkEffekt adds under 1&nbsp;ms there, plus one audio buffer when iOS runs the receiving app first).</li>
@@ -718,7 +718,7 @@
     <li><strong>A:</strong> in <strong>LinkEffekt Send</strong>, switch to <strong>Online</strong>, tap <strong>Create Room</strong> and send the invite link (copy button next to the room code).</li>
     <li><strong>B:</strong> in <strong>LinkEffekt Receive</strong>, tap <strong>Join</strong> next to the invitation, or switch to <strong>Online</strong> and enter the code or the link, and pick A’s channel.</li>
     <li>For two-way audio, B also loads a Send (or uses <strong>Send my track</strong>, see below).</li>
-    <li>Both press <strong>play</strong> in the host, at the <strong>same tempo</strong>. The audio locks to your bar, whole bars late (see <a href="#beatsync">Beat Sync</a>). An app without a transport, such as a DJ app, locks through Ableton Link instead: turn it on in the app and in the plugin.</li>
+    <li>Both press <strong>play</strong> in the host, at the <strong>same tempo</strong>. The audio plays in sync with your bars, whole bars later (see <a href="#beatsync">Beat Sync</a>). An app without a transport, such as a DJ app, syncs through Ableton Link instead: turn it on in the app and in the plugin.</li>
     <li>To hear your own track, turn off <strong>Mute Local Output</strong> in the Send (on by default, so nobody in one room hears a track twice).</li>
   </ol>
   <p>The dot next to <strong>Online</strong> at the top: green = connected, orange = waiting for your partner or reconnecting, gray = room closed. The room code stands below it, next to the button that copies the invite link.</p>
@@ -870,7 +870,7 @@
         <li>Recording it? Move the recording earlier by the bars Bar Sync added, usually one.</li>
       </ul>
     </li>
-    <li><strong>Free-run:</strong> no shared beat (an app without Ableton Link, such as GarageBand), lowest latency, no alignment. Fine for monitoring, speech or playing by ear.</li>
+    <li><strong>Without sync:</strong> no shared beat (an app without Ableton Link, such as GarageBand), lowest latency, no alignment. Fine for monitoring, speech or playing by ear.</li>
   </ul>
   <p>On your network, both host apps need Ableton Link on (see <a href="#setup">Set up once</a>). Over the internet the two metronomes are <strong>not</strong> aligned: each side hears the other on <em>their own</em> beat, which is what you want when each listens to their own device.</p>
   </details>
