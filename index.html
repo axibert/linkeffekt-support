@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=38">
+<link rel="stylesheet" href="home.css?v=39">
 <link rel="stylesheet" href="head.css?v=7f80bca2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -43,7 +43,7 @@
       <img class="icon" src="icon-180.png" width="180" height="180" alt="">
       <a class="badge" href="https://apps.apple.com/app/linkeffekt/id6759493415"><img src="img/home/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store"></a>
     </div>
-    <p class="fine">Free to start on iPhone and iPad. <a href="manual.html">Read the manual</a></p>
+    <p class="fine">Free to start on iPhone, iPad and Mac. <a href="manual.html">Read the manual</a></p>
   </div>
   <div class="devices">
     <img class="d-ipad" src="img/home/ipad-receive.webp" width="1400" height="1015" alt="iPad running AUM with LinkEffekt Receive: Channel 1 · iPhone, in sync.">
@@ -59,6 +59,7 @@
       <button type="button" class="strip" data-route="jam" aria-pressed="true">iPhone and iPad</button>
       <button type="button" class="strip" data-route="live" aria-pressed="false">iPad into Ableton Live</button>
       <button type="button" class="strip" data-route="back" aria-pressed="false">Ableton Live into iPad</button>
+      <button type="button" class="strip" data-route="effect" aria-pressed="false">iPad as an effect</button>
       <button type="button" class="strip" data-route="move" aria-pressed="false">Move, Note and Push 3</button>
       <button type="button" class="strip" data-route="apps" aria-pressed="false">App to app</button>
       <button type="button" class="strip" data-route="online" aria-pressed="false">Online</button>
@@ -69,6 +70,7 @@
       <p data-route="jam">Load a Send on one device and a Receive on the other. In AUM and Logic Pro both directions are in sync over Wi-Fi or a cable with nothing to set up.</p>
       <p data-route="live">Each iPad track shows up in Ableton Live 12.4 or later as its own Link Audio channel, in sync from any host and with no audio interface in between.</p>
       <p data-route="back">Ableton Live’s tracks play in your iPad host. Bar Sync plays them exactly one bar later, perfectly tight.</p>
+      <p data-route="effect">A track in Ableton Live or Logic Pro on your Mac goes through the effects on your iPad and back. Your DAW lines it up with the other tracks.</p>
       <p data-route="move">Ableton Move, Note and Push 3 in Standalone Mode send their tracks over Link Audio. A Receive on your iPad picks them up, and Bar Sync plays them in sync with your bars so you can record each track simultaneously. Push also receives what your iPad sends.</p>
       <p data-route="apps">From one app into another on the same device in sync and with almost no delay. No Wi-Fi needed and nothing to set up in the plugins.</p>
       <p data-route="online">Create a room, send your friend the link and jam over the internet. Joining is free. Bar Sync delays by whole bars, so your partner’s “1” lands on your “1”.</p>
@@ -115,21 +117,17 @@
     <div><dt>LinkEffekt Receive Instrument</dt><dd>The same receiver as a sound source, for AUM source slots and instrument tracks.</dd></div>
     <div><dt>LinkEffekt MIDI</dt><dd>Brings the controllers of all your devices into your host, each on its own output.</dd></div>
   </dl>
-  <div class="daw">
-    <div class="daw-text">
-      <h3>And in your DAW on the Mac.</h3>
-      <p class="daw-lead">Send and Receive also come as Audio Unit and VST®3 plugins for your Mac.</p>
-      <dl>
-        <div><dt>Send and Receive</dt><dd>Stream tracks between your DAW and your iPad, iPhone or another Mac.</dd></div>
-        <div><dt>LinkEffekt External Effect</dt><dd>Run a track through the effects on your iPad and back. Your DAW lines it up with the other tracks.</dd></div>
-      </dl>
-      <p class="daw-link"><a href="mac.html">Get the plugins for the Mac</a></p>
-      <div class="vst"><img src="img/vst-compatible.png" width="96" height="62" alt="VST Compatible"><p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p></div>
-    </div>
-    <div class="host-shots">
-      <img src="img/home/mac-send.webp" width="800" height="850" loading="lazy" alt="LinkEffekt Send in Ableton Live on the Mac: Channel 1 · Mac, its status line reads Streaming to a listener.">
-      <img src="img/home/mac-effect.webp" width="800" height="876" loading="lazy" alt="LinkEffekt External Effect in Ableton Live: the track goes out as Effect · Mac and returns as Channel 1 · iPad, status In sync, 199 ms loop latency.">
-    </div>
+</section>
+
+<section class="fx" id="effect" aria-labelledby="effect-title">
+  <h2 id="effect-title">Your iPad as an effect in your DAW.</h2>
+  <img class="fx-shot" src="img/home/mac-effect.webp" width="800" height="876" loading="lazy" alt="LinkEffekt External Effect in Ableton Live: the track goes out as Effect · Mac and returns as Channel 1 · iPad, status In sync, 199 ms loop latency.">
+  <div class="fx-text">
+    <p class="lead">Put LinkEffekt External Effect on a track in Ableton Live or Logic Pro. The track goes through the apps on your iPad and comes back in time with the others.</p>
+    <p>No audio interface needed. Over a USB cable the round trip took 69 ms in my tests, and your DAW compensates for it.</p>
+    <p>LinkEffekt Send and Receive run in your DAW too, so you can stream any track between your Mac, iPad and iPhone.</p>
+    <p class="fx-links"><a href="mac.html">Get the Mac plugins</a><a href="ipad-effects-daw.html">See how to set it up</a></p>
+    <div class="vst"><img src="img/vst-compatible.png" width="96" height="62" alt="VST Compatible"><p>Audio Unit and VST®3. VST is a registered trademark of Steinberg Media Technologies GmbH.</p></div>
   </div>
 </section>
 
@@ -204,6 +202,6 @@
   <span><a href="tutorials.html">Tutorials</a><a href="manual.html">Manual</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="imprint.html">Imprint</a><a href="mailto:hello@linkeffekt.com">hello@linkeffekt.com</a></span>
 </footer>
 
-<script src="home.js?v=10"></script>
+<script src="home.js?v=11"></script>
 </body>
 </html>

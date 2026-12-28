@@ -18,6 +18,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
     jam: [["iphone", "ipad"], ["ipad", "iphone"]],
     live: [["ipad", "live"]],
     back: [["live", "ipad"]],
+    effect: [["live", "ipad"], ["ipad", "live"]],
     move: [["ableton", "ipad"], ["ipad", "ableton"]],
     apps: [["ipad", "ipad"]],
     online: [["ipad", "online"], ["online", "ipad"]],

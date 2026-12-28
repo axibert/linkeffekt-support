@@ -225,14 +225,16 @@ span.pin.row-on i, span.pin.col-on i { opacity: 1; }
 .host dt { text-wrap: balance; font-weight: 800; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); letter-spacing: -.02em; line-height: 1.15; }
 .host dd { margin-top: .4rem; }
 
-/* the same plugins on the Mac: second half of the host section, mirrored */
-.daw { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--gap-head) clamp(2rem, 6vw, 6rem); align-items: start; margin-top: clamp(1.5rem, 4vw, 4rem); }
-.daw .host-shots { grid-column: 1; grid-row: 1; }
-.daw-text { grid-column: 2; grid-row: 1; }
-.daw h3 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); text-wrap: balance; }
-.daw-lead { margin-top: 1.25rem; max-width: 30ch; font-size: var(--t-lead); line-height: 1.32; font-weight: 500; }
-.host .daw dl { margin-top: 2.5rem; }
-.daw-link { margin-top: 2.5rem; font-weight: 700; }
+/* ---------- the iPad as an effect: one large plugin window ---------- */
+
+.fx { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--gap-head) clamp(2rem, 6vw, 6rem); align-items: center; padding-top: 0; }
+.fx h2 { grid-column: 1 / -1; }
+.fx-shot { width: 100%; max-width: 720px; border-radius: 14px; }
+.fx-text .lead { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.fx-text .lead + p { margin-top: 2rem; }
+.fx-text > p + p { font-size: var(--t-lead); line-height: 1.32; font-weight: 500; max-width: 34ch; }
+.fx-text > p:not(.lead) + p { margin-top: 1.25rem; }
+.fx-text > .fx-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.25rem; font-size: var(--t-body); font-weight: 700; max-width: none; }
 .vst { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; }
 .vst img { flex: none; width: 96px; }
 .vst p { font-size: .95rem; max-width: 30em; }
@@ -296,7 +298,7 @@ span.pin.row-on i, span.pin.col-on i { opacity: 1; }
 @media (max-width: 760px) {
   h2 { font-size: min(8.6vw, 3rem); }
   .close h2 { font-size: min(11vw, 4rem); }
-  .host, .beat-pair, .price-pair, .midi { grid-template-columns: 1fr; }
+  .host, .beat-pair, .price-pair, .midi, .fx { grid-template-columns: 1fr; }
   /* stacked, Free, Unlimited and the requirements become full-width bands of their own:
      each band has the section gap at both of its colour edges */
   .tier:not(.tier-full) { padding-bottom: var(--gap-section); }
@@ -306,11 +308,6 @@ span.pin.row-on i, span.pin.col-on i { opacity: 1; }
   .host-shots { grid-column: 1; grid-row: auto; }
   .host-shots img:nth-child(2) { align-self: flex-start; }
   .host dl { grid-template-columns: 1fr; gap: 1.5rem; }
-  /* stacked like the block above: heading, line, pictures, then the list */
-  .daw { display: flex; flex-direction: column; gap: 0; }
-  .daw-text { display: contents; }
-  .daw .host-shots { order: 1; margin-top: var(--gap-head); }
-  .daw dl, .daw-link, .daw .vst { order: 2; }
   .hosts { min-height: 0; }
   .seq { --lab: 4.6rem; }
   .tie span { font-size: .85rem; }
