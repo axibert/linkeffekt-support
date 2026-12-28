@@ -83,7 +83,7 @@
       <div class="sub" data-for="mac">
         <a href="#mac-install">Install</a>
         <a href="#mac-effect">External Effect</a>
-        <a href="#mac-unlimited">Free and with the purchase</a>
+        <a href="#mac-unlimited">Free and paid</a>
         <a href="#mac-update">Updates and removing</a>
       </div>
       <a href="#midi">MIDI controllers</a>
@@ -92,7 +92,7 @@
         <a href="#midi-mac">MIDI on the Mac</a>
         <a href="#midi-timing">Timing</a>
         <a href="#midi-clock">Link to MIDI clock</a>
-        <a href="#midi-free">Free and with the purchase</a>
+        <a href="#midi-free">Free and paid</a>
       </div>
       <a href="#beatsync">Beat Sync</a>
       <a href="#troubleshooting">Troubleshooting</a>
@@ -735,7 +735,7 @@
   </details>
 
 <h2 id="mac">LinkEffekt on the Mac: Audio Unit and VST3</h2>
-  <p>On the Mac, LinkEffekt Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST®3 plugins, on Macs with Apple Silicon and macOS 14 or later. They work like on the iPad and are tested in Ableton Live 12 and Logic Pro. A fourth plugin, <a href="#mac-effect">LinkEffekt External Effect</a>, puts your iPad into a track as an effect. A Send streams its track to LinkEffekt on your network, on your iPad and iPhone or on the same Mac, and to Ableton Live 12.4 or later, and a Receive plays what they send. The installer is on the page <a href="mac.html">LinkEffekt for the Mac</a>.</p>
+  <p>On the Mac, LinkEffekt Send, Receive and Receive Instrument run in your DAW as Audio Unit and VST®3 plugins. They need Apple Silicon and macOS 14 or later. They work the same as on the iPad and have been tested in Ableton Live 12 and Logic Pro. With a fourth plugin, <a href="#mac-effect">LinkEffekt External Effect</a>, you use your iPad as an effect on a track. A Send streams its track to any LinkEffekt on your network, whether on your iPad, your iPhone or the same Mac, and to Ableton Live 12.4 or later. A Receive plays what they send. Download the installer from the <a href="mac.html">LinkEffekt for the Mac</a> page.</p>
   <div class="vst">
     <img class="on-light" src="img/vst-compatible.png" width="96" height="62" alt="VST Compatible">
     <img class="on-dark" src="img/vst-compatible-dark.png" width="96" height="62" alt="VST Compatible">
@@ -744,38 +744,38 @@
 
   <h3 id="mac-install">Install</h3>
   <ol>
-    <li>Open the installer. It puts <em>LinkEffekt.component</em> (Audio Unit) into /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> into /Library/Audio/Plug-Ins/VST3. Under <strong>Customize</strong> you can leave one of the two out.</li>
-    <li>Open your DAW or rescan its plugins. They are listed under <em>Alexander Joannou</em>.</li>
-    <li>Click the gear in a plugin and turn on <strong>Ableton Link</strong> and <strong>Share Audio</strong>. They apply to every LinkEffekt plugin on the Mac, in every DAW. If macOS asks whether your DAW may find devices on your local network, allow it.</li>
+    <li>Open the installer. It puts <em>LinkEffekt.component</em> (Audio Unit) into /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> into /Library/Audio/Plug-Ins/VST3. Under <strong>Customize</strong> you can leave one of the two out. macOS asks for your password.</li>
+    <li>Quit your DAW and open it again. The LinkEffekt plugins are listed under <em>Alexander Joannou</em>. If they are missing in Ableton Live, open <strong>Settings &gt; Plug-Ins</strong> and turn on <strong>Use Audio Units v2</strong> or <strong>Use VST3 Plug-In System Folders</strong>. In Logic Pro they are in a track’s plugin menu under <strong>Audio Units</strong>, and Receive Instrument is in the instrument slot.</li>
+    <li>Click the gear in a plugin and turn on <strong>Ableton Link</strong> and <strong>Share Audio</strong>. Both settings apply to every LinkEffekt plugin on the Mac, in every DAW. If macOS asks whether your DAW may find devices on your local network, allow it. You can change that later in <strong>System Settings &gt; Privacy &amp; Security &gt; Local Network</strong>.</li>
   </ol>
   <ul>
-    <li>A Send is named like on the iPad, with <em>Mac</em> at the end, for example <em>Channel 1 · Mac</em>. That is the name a Receive lists.</li>
-    <li>LinkEffekt joins the Link session while one of its plugins is loaded and leaves it three seconds after you remove the last one.</li>
-    <li>In Ableton Live, turn on Link in Live too (Settings &gt; Link). If it is off, the plugin says <em>Turn on Ableton Link in Live to play in sync.</em></li>
-    <li id="mac-export"><strong>Export in real time,</strong> or record the received tracks first. A faster export can’t wait for another device: a Receive is silent in it, and the track of a Send is in it like any other. In Logic, choose Realtime in the Bounce window, because Auto can bounce offline.</li>
+    <li>A Send gets its name the same way as on the iPad, with <em>Mac</em> at the end, for example <em>Channel 1 · Mac</em>. That is the name you see in a Receive.</li>
+    <li>LinkEffekt is in the Link session as long as one of its plugins is loaded and leaves it three seconds after you remove the last one.</li>
+    <li>In Ableton Live, turn on Link as well (Settings &gt; Link). If it is off, the plugin says <em>Turn on Ableton Link in Live to play in sync.</em></li>
+    <li id="mac-export"><strong>Export in real time,</strong> or record the received tracks first. A faster export can’t wait for another device. A Receive stays silent in it. A track with a Send exports like any other track. In Logic, choose Realtime in the Bounce window, because Auto can bounce offline.</li>
   </ul>
 
   <h3 id="mac-effect">Your iPad as an effect: LinkEffekt External Effect</h3>
-  <p>LinkEffekt External Effect sends a track of your DAW to the iPad, takes the processed audio back and reports the time of the round trip to the DAW as latency. The DAW then lines the return up with your other tracks. It needs LinkEffekt Unlimited.</p>
+  <p>LinkEffekt External Effect sends a track from your DAW to the iPad, takes the processed audio back and reports the round trip time to the DAW as latency. The DAW then lines the return up with your other tracks. The External Effect needs LinkEffekt Unlimited.</p>
   <ol>
     <li>In your DAW, load <strong>LinkEffekt External Effect</strong> on a track or on a return track.</li>
     <li>On the iPad, load <strong>LinkEffekt Receive</strong> and pick <em>Effect · Mac</em>, put your effects behind it and <strong>LinkEffekt Send</strong> last.</li>
     <li>Back in the plugin, choose that Send as the return. After a moment it reads <em>In sync</em> and shows the loop latency.</li>
   </ol>
   <ul>
-    <li><strong>How long the loop is:</strong> the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. With both at the default of 100&nbsp;ms it was about 230&nbsp;ms in our tests. Lower both for a shorter loop, best over a cable: with 24&nbsp;ms on the iPad and 10&nbsp;ms in the plugin it was 69&nbsp;ms. Raise them if audio drops out.</li>
-    <li><strong>Dry/Wet</strong> blends the return with the dry track, for example for a reverb or a delay on the iPad. At 100&nbsp;% you hear only the return, which is also right on a return track. The return can move by a few tenths of a millisecond against the dry track, so with a compressor or a distortion a blend can sound a little thinner in the highs; use 100&nbsp;% there.</li>
-    <li><strong>Without a return</strong> the track plays dry at the same place, so nothing jumps when the return comes back. The line at the top says why, for example <em>No device receives this channel</em>.</li>
-    <li><strong>An effect with its own latency</strong> on the iPad stays late by that much, unless the host there compensates it.</li>
-    <li><strong>Exporting:</strong> in real time only, a faster export contains the dry track. In Logic, start the bounce one bar early, otherwise the first beat can be missing.</li>
+    <li><strong>The loop is as long as</strong> the Buffer of the Receive on the iPad plus the Buffer in the plugin plus the connection. With both at the default of 100&nbsp;ms it was about 230&nbsp;ms in my tests. Lower both for a shorter loop, ideally over a cable. With 24&nbsp;ms on the iPad and 10&nbsp;ms in the plugin it was 69&nbsp;ms. Raise them if audio drops out.</li>
+    <li><strong>Dry/Wet</strong> blends the return with the dry track, for example for a reverb or a delay on the iPad. At 100&nbsp;% you hear only the return, which is also the right setting on a return track. The return can shift by a few tenths of a millisecond relative to the dry track. With a compressor or a distortion a blend can then sound a little thin in the highs, so use 100&nbsp;% there.</li>
+    <li><strong>Without a return</strong> the track plays dry with the same timing, so nothing jumps when the return comes back. The line at the top tells you why there is no return, for example <em>No device receives this channel</em>.</li>
+    <li><strong>An effect with its own latency</strong> on the iPad comes back late by that much, unless the host there compensates for it.</li>
+    <li><strong>Export in real time only.</strong> A faster export gives you the dry track. In Logic, start the bounce one bar early or the first beat can be missing.</li>
   </ul>
 
-  <h3 id="mac-unlimited">Free and with the purchase</h3>
-  <p>One Send and one Receive are free, as on the iPad. For more, you need <strong>LinkEffekt Unlimited</strong>, the same purchase as on iPad and iPhone. On the Mac you buy it in the LinkEffekt app from the Mac App Store (version 2.2 or later), which hands it to the plugins. Click <strong>Unlock Unlimited</strong> in a plugin: it opens the app, or its page in the Mac App Store, and the plugins unlock as soon as you have bought it. Bought it on your iPad or iPhone? Install or update the LinkEffekt app on the Mac, open it once, then click <strong>Restore Purchases</strong> in a plugin. The plugins keep the purchase, the app doesn’t need to run afterwards.</p>
+  <h3 id="mac-unlimited">Free and paid</h3>
+  <p>One Send and one Receive are free, as on the iPad. For more, you need <strong>LinkEffekt Unlimited</strong>, the same purchase as on iPad and iPhone. On the Mac you buy it in the LinkEffekt app from the Mac App Store (version 2.2 or later), which hands it to the plugins. Click <strong>Unlock Unlimited</strong> in a plugin. It opens the app or its page in the Mac App Store, and the plugins unlock as soon as you have bought it. Already bought it on your iPad or iPhone? You don’t pay again. Use the same Apple Account on your Mac, install or update the LinkEffekt app there and open it once. Then click <strong>Restore Purchases</strong> in a plugin. The plugins keep the purchase, so the app doesn’t need to run afterwards.</p>
 
   <h3 id="mac-update">Updates and removing</h3>
-  <p>When a new version is out, a line at the top of the plugin says so, and <strong>Download</strong> opens the download page. The installer replaces the old version, and your DAW loads the new one the next time it starts. To find out, the plugins ask linkeffekt.com at most once a day, when you open a plugin window (<a href="privacy.html">Privacy Policy</a>).</p>
-  <p>To remove LinkEffekt, delete <em>LinkEffekt.component</em> from /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> from /Library/Audio/Plug-Ins/VST3. Your settings stay in your user Library, in <em>Preferences/com.linkeffekt.plugin.plist</em> and <em>Application Support/LinkEffekt</em>; delete those too if you don’t want to keep them.</p>
+  <p>When a new version is out, a line at the top of the plugin says so, and <strong>Download</strong> opens the download page. The installer replaces the old version, and your DAW loads the new one the next time it starts. To check for a new version, the plugins ask linkeffekt.com at most once a day, when you open a plugin window (<a href="privacy.html">Privacy Policy</a>).</p>
+  <p>To remove LinkEffekt, delete <em>LinkEffekt.component</em> from /Library/Audio/Plug-Ins/Components and <em>LinkEffekt.vst3</em> from /Library/Audio/Plug-Ins/VST3. Your settings stay in your user Library, in <em>Preferences/com.linkeffekt.plugin.plist</em> and <em>Application Support/LinkEffekt</em>. Delete those too if you don’t want to keep them.</p>
 
 <h2 id="midi">MIDI controllers</h2>
   <p>Connect your MIDI controllers to any iOS device or Mac and they work anywhere. On iPad and iPhone, <strong>LinkEffekt MIDI</strong> brings the controllers of all your devices into your host, each on its own output. On the Mac, the LinkEffekt app does it from the menu bar, for every app on the Mac (<a href="#midi-mac">On the Mac</a>). The devices find each other on the same Wi-Fi or over a USB cable between iPad and Mac.</p>
@@ -844,7 +844,7 @@
     <li><strong>One clock only:</strong> while gear gets Link to MIDI clock, LinkEffekt holds back the MIDI clock an app sends to it through LinkEffekt, for example Live’s MIDI Sync on its port. To clock it from the app instead, turn its Link to MIDI clock off. Clock an app sends to the gear directly, for example from AUM’s matrix to the gear itself, or Live’s MIDI Sync on the port of gear plugged into the Mac, makes it run twice as fast: turn off one of the two.</li>
   </ul>
 
-  <h3 id="midi-free">Free and with the purchase</h3>
+  <h3 id="midi-free">Free and paid</h3>
   <p>Free on every device: the controllers plugged into it, on the outputs of LinkEffekt MIDI; everything your other devices share with it; MIDI back to their controllers, so pads and displays light up; and Link to MIDI clock for <strong>one</strong> piece of gear. Sharing controllers and host MIDI with your other devices needs the in-app purchase <strong>LinkEffekt Unlimited</strong> on the device the MIDI comes from. It also sends Link to MIDI clock to all your gear, on every device with the same Apple Account, and gives every controller its port on the Mac; without it, the top controller in the list of <em>This Mac</em> gets one. Until you have it, the top of LinkEffekt MIDI and of the Mac window says what it adds.</p>
   <p>Without the purchase, the gear that gets Link to MIDI clock keeps it when you plug in more, and the others show a lock under <em>Send Link to MIDI clock</em>. To clock a different one, turn the clock off at the one that has it. Gear that sends its own clock hands the free clock on and doesn’t take it back by itself; turn the clock off at the new one to return it.</p>
 
